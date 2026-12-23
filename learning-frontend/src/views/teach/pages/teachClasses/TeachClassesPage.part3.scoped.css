@@ -1,0 +1,153 @@
+[data-theme="dark"] .class-code .code {
+  color: var(--primary);
+}
+
+:global(.member-dialog.el-dialog),
+:global(.member-dialog.ep-dialog),
+:global(.member-dialog .el-dialog),
+:global(.member-dialog .ep-dialog) {
+  max-width: calc(100vw - 48px);
+  background: var(--surface-2);
+}
+
+:global(.member-dialog .el-dialog__header),
+:global(.member-dialog .el-dialog__body),
+:global(.member-dialog .el-dialog__footer),
+:global(.member-dialog .ep-dialog__header),
+:global(.member-dialog .ep-dialog__body),
+:global(.member-dialog .ep-dialog__footer) {
+  background: var(--surface-2);
+}
+
+:global(.member-dialog .el-dialog__title),
+:global(.member-dialog .ep-dialog__title) {
+  color: #172033;
+  font-weight: 800;
+}
+
+:global([data-theme="dark"] .member-dialog .el-dialog__header),
+:global([data-theme="dark"] .member-dialog .el-dialog__body),
+:global([data-theme="dark"] .member-dialog .el-dialog__footer),
+:global([data-theme="dark"] .member-dialog .ep-dialog__header),
+:global([data-theme="dark"] .member-dialog .ep-dialog__body),
+:global([data-theme="dark"] .member-dialog .ep-dialog__footer) {
+  background: var(--surface-2);
+  border-color: rgba(48, 71, 98, 0.1);
+}
+
+:global([data-theme="dark"] .member-dialog .el-dialog__title),
+:global([data-theme="dark"] .member-dialog .ep-dialog__title),
+[data-theme="dark"] .members-table {
+  color: #172033;
+}
+
+[data-theme="dark"] .member-toolbar,
+[data-theme="dark"] .members-table-shell,
+[data-theme="dark"] .member-input {
+  background: var(--surface-2);
+  border-color: rgba(48, 71, 98, 0.12);
+}
+
+/* Teleported dialogs use the same theme surface as their owning workbench. */
+:global(.class-dialog.el-dialog),
+:global(.class-dialog .el-dialog__header),
+:global(.class-dialog .el-dialog__body),
+:global(.class-dialog .el-dialog__footer),
+:global([data-theme="dark"] .class-dialog .el-dialog__header),
+:global([data-theme="dark"] .class-dialog .el-dialog__body),
+:global([data-theme="dark"] .class-dialog .el-dialog__footer) {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+}
+:global(.class-dialog .el-dialog__title),
+:global([data-theme="dark"] .class-dialog .el-dialog__title) {
+  color: var(--text-primary);
+}
+.member-toolbar,
+.members-table-shell,
+[data-theme="dark"] .member-toolbar,
+[data-theme="dark"] .members-table-shell {
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+.members-table,
+[data-theme="dark"] .members-table {
+  --el-table-bg-color: var(--surface-1);
+  --el-table-tr-bg-color: var(--surface-1);
+  --el-table-header-bg-color: var(--surface-2);
+  --el-table-text-color: var(--text-primary);
+}
+.members-table :deep(.el-table__cell),
+.members-table :deep(.el-table__header-wrapper th) {
+  color: var(--text-primary);
+  background: var(--surface-1);
+}
+@media (max-width: 1024px) {
+  .header-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .member-toolbar > * {
+    min-width: 0;
+  }
+
+  .member-toolbar-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .header-content {
+    padding: 24px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .header-metrics,
+  .class-info,
+  .card-actions,
+  .member-toolbar-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .create-btn {
+    width: 100%;
+  }
+
+  .content-container {
+    padding: 24px 16px;
+  }
+
+  .content-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .loading-grid,
+  .classes-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .member-link {
+    min-width: 44px;
+  }
+
+  .members-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

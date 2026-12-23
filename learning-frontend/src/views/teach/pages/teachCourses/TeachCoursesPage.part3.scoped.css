@@ -1,0 +1,65 @@
+@media (max-width: 768px) {
+  .teach-courses-page .page-header {
+    padding: 0 !important;
+  }
+
+  .header-shell {
+    padding: 16px 16px 12px;
+  }
+
+  .page-count {
+    min-height: 28px;
+    padding: 0 12px;
+  }
+
+  .course-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .row-action {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+[data-theme="dark"] .course-tab {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .lead-skeleton,
+[data-theme="dark"] .row-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.8) 25%,
+    rgba(40, 54, 74, 0.7) 50%,
+    rgba(30, 41, 59, 0.8) 75%
+  );
+  background-size: 200% 100%;
+}
+
+[data-theme="dark"] .meta-chip {
+  background: rgba(20, 30, 54, 0.8);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .lead-action,
+[data-theme="dark"] .row-action {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .lead-action--soft,
+[data-theme="dark"] .row-action--soft {
+  background: rgba(20, 30, 54, 0.75);
+}
+
+[data-theme="dark"] .course-row__meta-item {
+  background: rgba(20, 30, 54, 0.8);
+  border-color: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+}

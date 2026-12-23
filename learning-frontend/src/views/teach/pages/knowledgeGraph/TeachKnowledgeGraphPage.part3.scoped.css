@@ -1,0 +1,361 @@
+.node-source-grid strong {
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.node-relations {
+  display: grid;
+  gap: 8px;
+}
+
+.node-relations__label {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.node-relation {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.node-relation span {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+}
+
+.node-relation strong {
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+}
+
+.node-detail-empty {
+  min-height: 144px;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+}
+
+.node-detail-empty p {
+  margin: 0;
+  max-width: 220px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.qa-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.qa-header h3 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  color: var(--text-primary);
+}
+
+.qa-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qa-history {
+  min-height: 160px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.qa-history::-webkit-scrollbar {
+  width: 4px;
+}
+.qa-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+.qa-history::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+.qa-message {
+  display: flex;
+}
+.qa-message.question {
+  justify-content: flex-end;
+}
+.qa-message.answer {
+  justify-content: flex-start;
+}
+
+.qa-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.qa-message.question .qa-bubble {
+  background: var(--color-primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.qa-message.answer .qa-bubble {
+  background: var(--surface-2);
+  border: var(--glass-border);
+  color: var(--color-text);
+  border-bottom-left-radius: 4px;
+}
+
+.qa-bubble--typing {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.qa-entities {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.qa-entity-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.24);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.qa-entity-tag:hover {
+  border-color: var(--color-primary);
+}
+
+.qa-input-row {
+  display: flex;
+  gap: 8px;
+}
+.qa-input-row .el-input {
+  flex: 1;
+}
+
+.qa-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ——— QA Dark mode ——— */
+[data-theme="dark"] .node-detail-card,
+[data-theme="dark"] .qa-card {
+  background: var(--surface-1);
+  border-color: rgba(148, 163, 184, 0.12);
+}
+[data-theme="dark"] .node-source-grid,
+[data-theme="dark"] .node-relation,
+[data-theme="dark"] .node-detail-empty {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(148, 163, 184, 0.14);
+}
+[data-theme="dark"] .qa-message.answer .qa-bubble {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(148, 163, 184, 0.14);
+  color: #f1f5f9;
+}
+[data-theme="dark"] .qa-history {
+  scrollbar-color: rgba(148, 163, 184, 0.15) transparent;
+}
+
+.graph-list__body {
+  display: flex;
+  flex-direction: column;
+}
+.knowledge-graph-page .graph-list .graph-list__item,
+.knowledge-graph-page .results-list .result-item {
+  flex-shrink: 0;
+  height: auto !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  background: var(--surface-1) !important;
+  background-image: none !important;
+}
+.graph-list__item:hover,
+.graph-list__item:focus-visible,
+.graph-list__item.is-active {
+  background: var(--surface-1);
+  outline: 2px solid var(--color-text-secondary);
+  outline-offset: 2px;
+}
+.graph-list__copy,
+.result-content {
+  flex: 1;
+  min-width: 0;
+}
+.graph-list__copy strong,
+.graph-list__copy p,
+.result-content h4,
+.result-content p {
+  overflow-wrap: anywhere;
+}
+.header-insights span,
+.graph-status,
+.panel-kicker,
+.node-relations__label,
+.qa-kicker,
+.graph-list__head span,
+.graph-list__copy p,
+.source-limit {
+  color: var(--color-text-secondary);
+}
+.knowledge-graph-page :deep(.el-tag.el-tag--primary),
+.knowledge-graph-page :deep(.el-tag.el-tag--success),
+.knowledge-graph-page :deep(.el-tag.el-tag--warning),
+.knowledge-graph-page :deep(.el-tag.el-tag--info),
+.entity-tag {
+  color: var(--color-text-primary) !important;
+  background: var(--surface-1) !important;
+  border-color: var(--color-text-secondary);
+}
+.controls-grid :deep(.el-button),
+.qa-input-row :deep(.el-button) {
+  height: auto !important;
+  min-height: 44px;
+  white-space: normal;
+  padding-block: 10px;
+}
+.controls-grid :deep(.el-button > span),
+.qa-input-row :deep(.el-button > span) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.controls-grid :deep(.el-select__wrapper),
+.controls-grid :deep(.el-input__wrapper),
+.qa-input-row :deep(.el-input__wrapper) {
+  background: var(--surface-1) !important;
+  color: var(--color-text-primary);
+  height: auto !important;
+}
+.controls-grid :deep(.el-input__inner),
+.qa-input-row :deep(.el-input__inner) {
+  height: auto !important;
+  min-height: calc(1.5em + 12px);
+  color: var(--color-text-primary);
+}
+.qa-input-row {
+  flex-wrap: wrap;
+}
+.qa-input-row .el-input {
+  min-width: 0;
+  flex: 1 1 150px;
+}
+.title-icon {
+  flex-shrink: 0;
+}
+.contract-error {
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.source-limit {
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.knowledge-graph-page :deep(.el-button),
+.controls-grid :deep(.el-select__selected-item) {
+  font-size: 0.875rem !important;
+}
+.controls-grid :deep(.el-select__input-wrapper.is-hidden) {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  visibility: visible !important;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.controls-grid :deep(.el-select__input-wrapper.is-hidden .el-select__input) {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+/* Dialogs are teleported, so keep the text overrides scoped by their class. */
+:global(.graph-dialog .el-dialog__body),
+:global(.graph-dialog .el-button),
+:global(.graph-dialog .el-select__selected-item),
+:global(.graph-dialog .el-select__input),
+:global(.graph-dialog .el-textarea__inner) {
+  font-size: 0.875rem !important;
+}
+:global(.graph-dialog .el-form-item__label) {
+  font-size: 0.75rem !important;
+  height: auto;
+  line-height: 1.5;
+}
+:global(.graph-dialog .el-button) {
+  height: auto !important;
+  min-height: 44px;
+  white-space: normal;
+}
+:global(.graph-dialog .el-button > span) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:global(.graph-dialog .el-select__wrapper) {
+  height: auto !important;
+  min-height: 2.75rem !important;
+}
+:global(.graph-filter-popper) {
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+:global(.graph-filter-popper .el-select-dropdown) {
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:global(.graph-filter-popper .el-select-dropdown__item) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+}
+
+[data-theme="dark"] .preview-section,
+[data-theme="dark"] .dialog-intro {
+  background: var(--surface-1);
+}

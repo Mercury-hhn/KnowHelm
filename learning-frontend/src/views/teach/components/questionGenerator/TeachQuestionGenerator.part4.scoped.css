@@ -1,0 +1,208 @@
+.question-actions {
+  gap: 10px;
+}
+
+.question-actions :deep(.el-button) {
+  border-radius: var(--radius-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-card,
+  .upload-trigger,
+  .primary-action,
+  .validate-switch,
+  .question-item {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .studio-hero,
+  .mode-panel,
+  .config-panel,
+  .evidence-panel,
+  .review-panel,
+  .question-item,
+  .metric-card {
+    forced-color-adjust: auto;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .primary-action,
+  .validate-switch,
+  .question-actions :deep(.el-button),
+  .segmented-control :deep(.el-radio-button__inner),
+  .choice-group :deep(.el-checkbox-button__inner) {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+/* Keep this workspace on the same accessible surfaces as the role shell. */
+.question-generator {
+  --el-font-size-base: 0.875rem;
+  --el-font-size-small: 0.8125rem;
+  --studio-ink: var(--text-primary) !important;
+  --studio-muted: var(--text-secondary) !important;
+  --studio-line: var(--border-light) !important;
+  --studio-panel: var(--surface-1) !important;
+  --studio-teal: var(--primary) !important;
+  --studio-soft: var(--surface-2) !important;
+  font-size: 1rem;
+  background: var(--surface-base);
+}
+.metric-card,
+.mode-card,
+.mode-card.is-active,
+.mode-card:hover,
+.question-item,
+.scope-card,
+.quality-item,
+.option-item,
+.answer-section,
+.explanation-section,
+.question-trust {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+.metric-card {
+  background: transparent;
+}
+.validate-switch {
+  background: transparent;
+  color: var(--text-primary);
+}
+.scope-error,
+.draft-recovery {
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-base);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+.scope-note {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.question-generator :deep(.el-button) {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  font-size: 0.875rem;
+}
+.question-generator .question-actions :deep(.el-button.el-button--small) {
+  font-size: 0.8125rem !important;
+}
+.question-generator :deep(.el-button > span) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.question-generator :deep(.el-form-item__label),
+.question-generator :deep(.el-input__inner),
+.question-generator :deep(.el-select__selected-item) {
+  font-size: 0.875rem;
+}
+.question-generator :deep(.el-select__wrapper),
+.question-generator :deep(.el-input__wrapper) {
+  min-height: max(44px, 2.5em);
+}
+.question-generator :deep(.el-select__selection) {
+  min-height: 1.5em !important;
+}
+.question-generator :deep(.el-select__input-wrapper.is-hidden) {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  visibility: visible !important;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.question-generator
+  :deep(.el-select__input-wrapper.is-hidden .el-select__input) {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: auto;
+}
+:global(.question-scope-popper) {
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+:global(.question-scope-popper .el-select-dropdown) {
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:global(.question-scope-popper .el-select-dropdown__item) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+}
+:global(.question-scope-popper .el-select-dropdown__item.is-selected) {
+  background: #195d92 !important;
+  color: #fff !important;
+}
+.mode-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.question-generator .generator-form :deep(.el-select__wrapper),
+.question-generator .generator-form :deep(.el-input__wrapper) {
+  background: var(--surface-1) !important;
+  color: var(--text-primary) !important;
+}
+.question-generator :deep(.el-select__selected-item),
+.question-generator :deep(.el-input__inner),
+.question-generator :deep(.el-form-item__label) {
+  color: var(--text-primary) !important;
+}
+.question-generator :deep(.el-tag) {
+  height: auto;
+  min-height: 1.75rem;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+  font: inherit;
+  font-size: 0.8125rem;
+  background: var(--surface-2) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+.segmented-control {
+  background: var(--surface-2);
+}
+.choice-group {
+  background: transparent;
+}
+.question-generator .generator-form :deep(.el-radio-button__inner),
+.question-generator .generator-form :deep(.el-checkbox-button__inner) {
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.question-generator .segmented-control :deep(.el-radio-button__inner) {
+  background: transparent;
+  border-color: transparent;
+}
+.question-generator
+  .generator-form
+  :deep(.el-radio-button.is-active .el-radio-button__inner),
+.question-generator
+  .generator-form
+  :deep(.el-checkbox-button.is-checked .el-checkbox-button__inner) {
+  border-color: rgba(var(--color-primary-rgb), 0.36) !important;
+  background: var(--color-primary-soft) !important;
+  color: var(--color-primary) !important;
+}

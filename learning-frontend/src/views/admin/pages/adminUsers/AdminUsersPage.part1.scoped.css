@@ -1,0 +1,416 @@
+.admin-users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-btn,
+.ghost-btn,
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-base);
+  border: 1px solid var(--border-default);
+  background: var(--surface-1);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.create-btn {
+  background: var(--color-primary);
+  border-color: transparent;
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-1);
+}
+
+.create-btn--ghost {
+  background: transparent;
+  border-color: rgba(var(--color-primary-rgb), 0.35);
+  color: var(--color-primary);
+  box-shadow: none;
+  margin-left: 8px;
+}
+
+.create-btn:hover,
+.ghost-btn:hover,
+.more-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(var(--color-primary-rgb), 0.22);
+  box-shadow: 0 10px 18px rgba(15, 23, 34, 0.06);
+}
+
+.create-btn:disabled,
+.ghost-btn:disabled,
+.more-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+  box-shadow: none;
+}
+
+.danger-btn {
+  color: var(--color-danger);
+  border-color: rgba(var(--color-danger-rgb), 0.16);
+}
+
+.control-shell,
+.table-card {
+  background: var(--color-surface);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.control-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.control-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.results-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.results-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(var(--color-primary-rgb), 0.08);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.results-copy {
+  color: var(--color-text-muted, #7b8794);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.results-copy--muted {
+  color: var(--color-text-secondary);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-base);
+  flex: 1;
+  max-width: 480px;
+}
+
+.search-box:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.search-box :deep(.el-input__wrapper),
+.search-box :deep(.ep-input__wrapper) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-inline: 0;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-primary, #1a1a1a);
+  font-size: 14px;
+}
+
+.control-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.role-filter {
+  width: 156px;
+}
+
+.role-filter :deep(.el-select__selection),
+.role-filter :deep(.ep-select__selection) {
+  min-height: 44px !important;
+}
+
+/* Keep the semantic combobox itself clickable and keyboard reachable.
+   The invisible wrapper must not intercept its pointer events. */
+.role-filter :deep(.el-select__input-wrapper.is-hidden),
+.role-filter :deep(.ep-select__input-wrapper.is-hidden) {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  visibility: visible !important;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.role-filter :deep(.el-select__input-wrapper.is-hidden .el-select__input),
+.role-filter :deep(.ep-select__input-wrapper.is-hidden .ep-select__input) {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+.control-shell :deep(.el-input__wrapper),
+.control-shell :deep(.ep-input__wrapper),
+.control-shell :deep(.el-select__wrapper),
+.control-shell :deep(.ep-select__wrapper),
+:deep(.admin-user-dialog .el-input__wrapper),
+:deep(.admin-user-dialog .ep-input__wrapper),
+:deep(.admin-user-dialog .el-select__wrapper),
+:deep(.admin-user-dialog .ep-select__wrapper) {
+  min-height: 44px;
+  border-radius: var(--radius-base);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 1px var(--border-default) inset;
+}
+
+.control-shell :deep(.el-input__inner),
+.control-shell :deep(.ep-input__inner),
+.control-shell :deep(.el-select__selected-item),
+.control-shell :deep(.ep-select__selected-item),
+:deep(.admin-user-dialog .el-input__inner),
+:deep(.admin-user-dialog .ep-input__inner),
+:deep(.admin-user-dialog .el-select__selected-item),
+:deep(.admin-user-dialog .ep-select__selected-item) {
+  min-height: 44px;
+  line-height: 1.35;
+}
+
+.control-shell :deep(.el-input__wrapper.is-focus),
+.control-shell :deep(.ep-input__wrapper.is-focus),
+.control-shell :deep(.el-select__wrapper.is-focused),
+.control-shell :deep(.ep-select__wrapper.is-focused),
+:deep(.admin-user-dialog .el-input__wrapper.is-focus),
+:deep(.admin-user-dialog .ep-input__wrapper.is-focus),
+:deep(.admin-user-dialog .el-select__wrapper.is-focused),
+:deep(.admin-user-dialog .ep-select__wrapper.is-focused) {
+  box-shadow:
+    0 0 0 1px rgba(var(--color-primary-rgb), 0.3) inset,
+    0 0 0 3px rgba(var(--color-primary-rgb), 0.08);
+}
+
+.selection-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: var(--radius-base);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+}
+
+.selection-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.selection-copy strong {
+  color: var(--color-text);
+  font-size: 0.98rem;
+}
+
+.selection-copy span {
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.table-card {
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.table-card :deep(.el-table) {
+  border-radius: var(--radius-md);
+}
+
+.admin-users-table :deep(.el-table__cell) {
+  vertical-align: middle;
+}
+
+.admin-users-table :deep(.cell) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+}
+
+.admin-users-table :deep(.el-table__row) {
+  height: 52px;
+}
+
+.table-card :deep(.el-checkbox__original),
+.table-card :deep(.ep-checkbox__original) {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.table-card :deep(.el-checkbox__inner),
+.table-card :deep(.ep-checkbox__inner) {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-1);
+  box-shadow: none;
+}
+
+.table-card :deep(.el-checkbox),
+.table-card :deep(.ep-checkbox),
+.table-card :deep(.el-checkbox__input),
+.table-card :deep(.ep-checkbox__input) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.table-card :deep(.el-checkbox__input.is-checked .el-checkbox__inner),
+.table-card :deep(.ep-checkbox__input.is-checked .ep-checkbox__inner),
+.table-card :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner),
+.table-card :deep(.ep-checkbox__input.is-indeterminate .ep-checkbox__inner) {
+  border-color: rgba(var(--color-primary-rgb), 0.72);
+  background: var(--color-primary);
+}
+
+.table-card :deep(.el-checkbox__inner::after),
+.table-card :deep(.ep-checkbox__inner::after) {
+  box-sizing: content-box;
+  content: "";
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: 2px solid #fff;
+  border-left: 0;
+  border-top: 0;
+  transform: rotate(45deg) scaleY(1);
+}
+
+.table-card :deep(.el-checkbox__input.is-checked .el-checkbox__inner::after),
+.table-card :deep(.ep-checkbox__input.is-checked .ep-checkbox__inner::after) {
+  display: block;
+}
+
+.table-card
+  :deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner::after),
+.table-card
+  :deep(.ep-checkbox__input.is-indeterminate .ep-checkbox__inner::after) {
+  display: block;
+  left: 4px;
+  top: 7px;
+  width: 8px;
+  height: 0;
+  border: 0;
+  border-top: 2px solid #fff;
+  transform: none;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-base);
+  background: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.user-email {
+  font-size: 12px;
+  color: var(--color-text-muted, #7b8794);
+}

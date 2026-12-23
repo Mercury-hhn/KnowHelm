@@ -1,0 +1,95 @@
+# Node & frontend
+node_modules/
+/learning-frontend/dist/
+/dist/
+
+# Frontend generated (auto-import)
+/learning-frontend/auto-imports.d.ts
+/learning-frontend/components.d.ts
+/learning-frontend/dev-dist/
+/learning-frontend/acceptance-artifacts/
+/learning-frontend/ui-audit/
+/learning-frontend/test-results/
+/learning-frontend/.vite/
+/learning-frontend/outputs/
+/learning-frontend/preview.err
+/learning-frontend/src/views.bak/
+
+# Java build outputs
+/learning-backend/target/
+**/target/
+
+# Local caches & tools
+/.m2/
+/.maven/
+/.playwright-cli/
+/.vite/
+
+# IDE & editor
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/mcp.json
+*.iml
+
+# Logs
+*.log
+*.out
+*.pid
+hs_err_pid*.log
+replay_pid*.log
+npm-debug.log*
+logs/
+
+# Environment & misc
+.env
+.env.*
+!.env.example
+docs/账号密码清单.md
+.DS_Store
+coverage/
+
+# Agent/tool artifacts
+.agent/
+/.agents/
+/.claude/
+/.impeccable/
+/.omx/
+/.superpowers/
+/.local/
+/learning-frontend/.local/
+.gemini/
+.shared/
+.tmp-playwright/
+.codex-logs/
+.codex-redis.pid
+learning-backend/logs/
+learning-backend/nohup.out
+appendonlydir/
+dump.rdb
+nul
+
+# Local validation and browser probe artifacts
+/backups/
+/learning-frontend/output/
+
+# Generated review/build/release artifacts
+# Local browser evidence and downloaded course assets; retain on disk.
+/output/
+/learning_uploads/
+/xuexitong.zip
+/screenshots-review-*.jpg
+/screenshots-review-*/
+/outputs/runtime/
+/outputs/deploy/
+/outputs/release/
+/outputs/adapt-normalize-*/
+/outputs/screenshots-review-audit-*/
+/outputs/skill-audit-*/
+/outputs/tmp-*/
+/outputs/*render*/
+/outputs/*pages*/
+/outputs/*screenshots*/
+/outputs/docx-ch5-image-work/
+/outputs/drawio-entity-png-transparent/
+/outputs/entity-figures-uniform*/

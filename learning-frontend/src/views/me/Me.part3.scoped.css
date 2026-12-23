@@ -1,0 +1,159 @@
+.avatar-ring {
+  width: 58px;
+  height: 58px;
+  padding: 4px;
+  animation: none;
+  background: var(--color-primary-soft);
+  box-shadow: none;
+}
+
+.avatar {
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  font-size: 1.375rem;
+}
+
+.user-name {
+  margin-bottom: 2px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.user-role,
+.user-stats .stat,
+.system-kicker {
+  color: var(--color-text-secondary);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin-left: auto;
+  min-height: 0;
+}
+
+.system-kicker {
+  font-size: 0.75rem;
+}
+
+.action-btn {
+  min-height: 36px;
+  margin-top: 0;
+  background: rgba(var(--color-primary-rgb), 0.08);
+  border-color: rgba(var(--color-primary-rgb), 0.14);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.content-wrapper {
+  padding: 0;
+}
+
+.content-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.content-sidebar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.system-card,
+.section-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xs);
+}
+
+.overview-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
+.overview-card {
+  min-height: 92px;
+  padding: 16px;
+  background: var(--surface-2);
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-base);
+}
+
+.card-value {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 1080px) {
+  .content-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .avatar-section {
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    align-items: flex-start;
+    margin-left: 0;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep observed chart values visible and readable in either palette. */
+.me-page .chart-bar-wrapper {
+  height: 100%;
+  min-width: 0;
+}
+.me-page .chart-bar {
+  height: 60px;
+  flex-shrink: 0;
+}
+.me-page .chart-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.25rem, 1fr));
+  gap: 12px 8px;
+  height: auto;
+  min-height: 115px;
+}
+.me-page .tag--soft {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+.me-page .view-all {
+  color: var(--primary);
+}
+.me-page .deadline,
+.me-page .activity-course,
+.me-page .card-hint,
+.me-page .chart-label,
+.me-page .summary-label {
+  color: var(--text-secondary);
+}

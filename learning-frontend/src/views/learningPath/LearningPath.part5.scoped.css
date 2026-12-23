@@ -1,0 +1,44 @@
+.panel-title,
+.edit-actions,
+.edit-hint,
+.add-node-row {
+  flex-wrap: wrap;
+}
+.edit-node {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.edit-node-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.editor-notice {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.add-node-row {
+  display: flex;
+}
+.add-node-select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .edit-node {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .edit-node-actions {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    gap: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node-content:hover,
+  .path-chip:hover,
+  .path-chip.active {
+    transform: none;
+  }
+}

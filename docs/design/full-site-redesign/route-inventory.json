@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "sourceHashFormat": "SHA-256 of UTF-8 source text normalized to LF",
+  "scope": "Source inventory only; not browser, API authorization, or design acceptance",
+  "sources": {
+    "src/router/index.js": "a5822d7f813c9210ad0718286fc9860ff01bcc1295717381755b9aaddd0d5355",
+    "src/permissions/matrix.js": "0e1ed8d1306ce9da80150027e534ecaf53b57a08c3e072e2bdf19e0890d3a3b7"
+  },
+  "counts": {
+    "records": 62,
+    "pages": 60,
+    "layouts": 2
+  },
+  "routes": [
+    {
+      "pageId": "UI-001",
+      "path": "/login",
+      "kind": "page",
+      "component": "views/Login.vue",
+      "meta": {},
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-002",
+      "path": "/forgot-password",
+      "kind": "page",
+      "component": "views/ForgotPassword.vue",
+      "meta": {},
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-003",
+      "path": "/onboarding",
+      "kind": "page",
+      "component": "views/Onboarding.vue",
+      "meta": {
+        "requiresAuth": true,
+        "rolePendingOnly": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-004",
+      "path": "/",
+      "kind": "page",
+      "component": "views/Home.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-005",
+      "path": "/courses",
+      "kind": "page",
+      "component": "views/Courses.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-006",
+      "path": "/course/:id",
+      "kind": "page",
+      "component": "views/CourseDetail.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-007",
+      "path": "/course/:id/discussion",
+      "kind": "page",
+      "component": "views/CourseDiscussion.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-008",
+      "path": "/resources/:pathMatch(.*)*",
+      "kind": "page",
+      "component": "views/ResourceStudyDetail.vue",
+      "meta": {
+        "requiresAuth": true,
+        "immersive": true
+      },
+      "roles": [],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-009",
+      "path": "/me",
+      "kind": "page",
+      "component": "views/Me.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-010",
+      "path": "/assistant",
+      "kind": "page",
+      "component": "views/Assistant.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresStudent": true
+      },
+      "roles": [
+        "STUDENT"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-011",
+      "path": "/notices",
+      "kind": "page",
+      "component": "views/Notices.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-012",
+      "path": "/podcasts",
+      "kind": "page",
+      "component": "views/PodcastsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresPodcastAccess": true
+      },
+      "roles": [
+        "STUDENT",
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-013",
+      "path": "/learning-path",
+      "kind": "page",
+      "component": "views/LearningPath.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-014",
+      "path": "/assignments",
+      "kind": "page",
+      "component": "views/Assignments.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresStudent": true
+      },
+      "roles": [
+        "STUDENT"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-015",
+      "path": "/peer-reviews",
+      "kind": "page",
+      "component": "views/student/PeerReviewTasksPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresStudent": true
+      },
+      "roles": [
+        "STUDENT"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-016",
+      "path": "/peer-reviews/:id/submit",
+      "kind": "page",
+      "component": "views/student/PeerReviewSubmitPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresStudent": true,
+        "immersive": true
+      },
+      "roles": [
+        "STUDENT"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-017",
+      "path": "/wrong-questions",
+      "kind": "page",
+      "component": "views/WrongQuestions.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-018",
+      "path": "/messages",
+      "kind": "page",
+      "component": "views/Messages.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-019",
+      "path": "/quiz/:id/attempt",
+      "kind": "page",
+      "component": "views/QuizAttempt.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresStudent": true
+      },
+      "roles": [
+        "STUDENT"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-020",
+      "path": "/analytics",
+      "kind": "page",
+      "component": "views/Analytics.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-021",
+      "path": "/calendar",
+      "kind": "page",
+      "component": "views/LearningCalendar.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-022",
+      "path": "/achievements",
+      "kind": "page",
+      "component": "views/Achievements.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-023",
+      "path": "/leaderboard",
+      "kind": "page",
+      "component": "views/Leaderboard.vue",
+      "meta": {
+        "requiresAuth": true
+      },
+      "roles": [],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-024",
+      "path": "/teach",
+      "kind": "layout-redirect",
+      "component": "layouts/TeacherLayout.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "redirect": "/teach/overview",
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-025",
+      "path": "/teach/overview",
+      "kind": "page",
+      "component": "views/teach/pages/TeachOverview.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-026",
+      "path": "/teach/classes",
+      "kind": "page",
+      "component": "views/teach/pages/TeachClassesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-027",
+      "path": "/teach/courses",
+      "kind": "page",
+      "component": "views/teach/pages/TeachCoursesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-028",
+      "path": "/teach/courses/:id/sections",
+      "kind": "page",
+      "component": "views/teach/pages/TeachCourseSectionsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-029",
+      "path": "/teach/courses/:id/assistant",
+      "kind": "page",
+      "component": "views/teach/pages/TeachCourseAiProfilePage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-030",
+      "path": "/teach/resources",
+      "kind": "page",
+      "component": "views/teach/pages/TeachResourcesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-031",
+      "path": "/teach/knowledge-assets",
+      "kind": "page",
+      "component": "views/teach/pages/TeachKnowledgeAssetsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-032",
+      "path": "/teach/assignments",
+      "kind": "page",
+      "component": "views/teach/pages/TeachAssignmentsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-033",
+      "path": "/teach/assignments/:id",
+      "kind": "page",
+      "component": "views/teach/pages/TeachAssignmentDetailPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-034",
+      "path": "/teach/activity-log",
+      "kind": "page",
+      "component": "views/teach/pages/TeachActivityLogPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-035",
+      "path": "/teach/analytics",
+      "kind": "page",
+      "component": "views/teach/pages/TeachAnalyticsDashboard.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-036",
+      "path": "/teach/knowledge-graph",
+      "kind": "page",
+      "component": "views/teach/pages/TeachKnowledgeGraphPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-037",
+      "path": "/teach/questions",
+      "kind": "page",
+      "component": "views/teach/pages/TeachQuestionGeneratorPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-038",
+      "path": "/teach/profile",
+      "kind": "page",
+      "component": "views/teach/pages/TeachProfilePage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-039",
+      "path": "/teach/quiz",
+      "kind": "page",
+      "component": "views/teach/pages/TeachQuizPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-040",
+      "path": "/teach/quiz/:id",
+      "kind": "page",
+      "component": "views/teach/pages/TeachQuizDetailPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresTeacher": true
+      },
+      "roles": [
+        "TEACHER"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-041",
+      "path": "/admin",
+      "kind": "layout-redirect",
+      "component": "layouts/AdminLayout.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "redirect": "/admin/dashboard",
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-042",
+      "path": "/admin/dashboard",
+      "kind": "page",
+      "component": "views/admin/pages/AdminDashboard.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-043",
+      "path": "/admin/users",
+      "kind": "page",
+      "component": "views/admin/pages/AdminUsersPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "props": {
+        "titleKey": "admin.users.pages.users.title",
+        "subtitleKey": "admin.users.pages.users.subtitle"
+      },
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-044",
+      "path": "/admin/students",
+      "kind": "page",
+      "component": "views/admin/pages/AdminUsersPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "props": {
+        "rolePreset": "STUDENT",
+        "titleKey": "admin.users.pages.students.title",
+        "subtitleKey": "admin.users.pages.students.subtitle"
+      },
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-045",
+      "path": "/admin/teachers",
+      "kind": "page",
+      "component": "views/admin/pages/AdminUsersPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "props": {
+        "rolePreset": "TEACHER",
+        "titleKey": "admin.users.pages.teachers.title",
+        "subtitleKey": "admin.users.pages.teachers.subtitle"
+      },
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-046",
+      "path": "/admin/courses",
+      "kind": "page",
+      "component": "views/admin/pages/AdminCoursesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-047",
+      "path": "/admin/classes",
+      "kind": "page",
+      "component": "views/admin/pages/AdminClassesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-048",
+      "path": "/admin/resources",
+      "kind": "page",
+      "component": "views/admin/pages/AdminResourcesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-049",
+      "path": "/admin/assignments",
+      "kind": "page",
+      "component": "views/admin/pages/AdminAssignmentsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-050",
+      "path": "/admin/assignments/:id",
+      "kind": "page",
+      "component": "views/admin/pages/AdminAssignmentDetailPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": true
+    },
+    {
+      "pageId": "UI-051",
+      "path": "/admin/knowledge-graph",
+      "kind": "page",
+      "component": "views/admin/pages/AdminKnowledgeGraphPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-052",
+      "path": "/admin/questions",
+      "kind": "page",
+      "component": "views/admin/pages/AdminQuestionStudioPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-053",
+      "path": "/admin/notices",
+      "kind": "page",
+      "component": "views/admin/pages/AdminNoticesPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-054",
+      "path": "/admin/logs",
+      "kind": "page",
+      "component": "views/admin/pages/AdminLogsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-055",
+      "path": "/admin/audit",
+      "kind": "page",
+      "component": "views/admin/pages/AdminAudit.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-056",
+      "path": "/admin/profile",
+      "kind": "page",
+      "component": "views/admin/pages/AdminProfilePage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-057",
+      "path": "/admin/rag",
+      "kind": "page",
+      "component": "views/admin/pages/AdminRagPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-058",
+      "path": "/admin/settings",
+      "kind": "page",
+      "component": "views/admin/pages/AdminSettings.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-059",
+      "path": "/admin/integration",
+      "kind": "page",
+      "component": "views/admin/pages/AdminRouteBridgePage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-060",
+      "path": "/admin/route-bridge",
+      "kind": "page",
+      "component": "views/admin/pages/AdminRouteBridgePage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-061",
+      "path": "/admin/cms",
+      "kind": "page",
+      "component": "views/admin/pages/AdminCmsPage.vue",
+      "meta": {
+        "requiresAuth": true,
+        "requiresAdmin": true
+      },
+      "roles": [
+        "ADMIN"
+      ],
+      "dynamic": false
+    },
+    {
+      "pageId": "UI-062",
+      "path": "/:pathMatch(.*)*",
+      "kind": "page",
+      "component": "views/NotFound.vue",
+      "meta": {},
+      "roles": [],
+      "dynamic": true
+    }
+  ]
+}

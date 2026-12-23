@@ -1,0 +1,72 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  main:
+    allow-bean-definition-overriding: true
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/learning_test?currentSchema=public}
+    username: ${TEST_DB_USERNAME:postgres}
+    password: ${TEST_DB_PASSWORD:root}
+    driver-class-name: ${TEST_DB_DRIVER:org.postgresql.Driver}
+    hikari:
+      initialization-fail-timeout: 0
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: ${TEST_DB_BASELINE_VERSION:7}
+  data:
+    redis:
+      host: ${TEST_REDIS_HOST:localhost}
+      port: ${TEST_REDIS_PORT:6380}
+      password: ${TEST_REDIS_PASSWORD:}
+  ai:
+    openai:
+      enabled: false
+      api-key: ${TEST_AI_API_KEY:test-api-key}
+      embedding:
+        enabled: false
+        api-key: ${TEST_EMBEDDING_API_KEY:test-api-key}
+
+storage:
+  document-cleanup:
+    enabled: false
+  local-path: ${TEST_STORAGE_ROOT:${java.io.tmpdir}/learning-test-uploads}
+  public-prefix: /files/
+
+jwt:
+  blacklist-enabled: true
+  secret: test_secret_key_please_change_to_a_long_random_value_1234567890
+  expireMinutes: 60
+
+otp:
+  channel: email
+  expireMinutes: 10
+  rateLimitSeconds: 1
+
+ai:
+  mock-enabled: ${TEST_AI_MOCK_ENABLED:true}
+  timeout-millis: ${TEST_AI_TIMEOUT_MILLIS:5000}
+
+rag:
+  enabled: true
+  mock: true
+
+app:
+  schema-runtime-upgrade:
+    enabled: false
+
+# Integration cases invoke cleanup explicitly so a timer cannot mutate fixtures.
+study:
+  session:
+    cleanup:
+      enabled: false
+
+test:
+  environment:
+    allow-remote-services: ${TEST_ALLOW_REMOTE_SERVICES:false}
+    allow-primary-database: ${TEST_ALLOW_PRIMARY_DATABASE:false}
+    bootstrap-demo-data: ${TEST_BOOTSTRAP_DEMO_DATA:false}
+    bootstrap-script: ${TEST_BOOTSTRAP_SCRIPT:}

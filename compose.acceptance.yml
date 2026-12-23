@@ -1,0 +1,98 @@
+# Standalone DEV-01 acceptance stack; never merge with docker-compose.yml.
+# Supply a fresh project name and disposable secrets; see docs/DEV01_ACCEPTANCE.md.
+name: ${ACCEPTANCE_PROJECT:?Set a unique dev01 acceptance project name}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: learning_acceptance
+      POSTGRES_USER: acceptance
+      POSTGRES_PASSWORD: ${ACCEPTANCE_DB_PASSWORD:?Set a disposable database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U acceptance -d learning_acceptance"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./learning-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: "8080"
+      SPRING_PROFILES_ACTIVE: acceptance
+      SPRING_CONFIG_IMPORT: ""
+      DB_URL: jdbc:postgresql://postgres:5432/learning_acceptance?currentSchema=public
+      DB_USERNAME: acceptance
+      DB_PASSWORD: ${ACCEPTANCE_DB_PASSWORD:?Set a disposable database password}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ""
+      STORAGE_ROOT: /data/uploads
+      # Baseline behavior only. ISS-03 remains open; use synthetic files only.
+      STORAGE_PUBLIC_ENABLED: "true"
+      JWT_SECRET: ${ACCEPTANCE_JWT_SECRET:?Set a disposable random Base64 JWT secret}
+      AI_MOCK_ENABLED: "true"
+      AI_API_KEY: acceptance-mock
+      AI_BASE_URL: http://127.0.0.1:9
+      EMBEDDING_API_KEY: acceptance-mock
+      EMBEDDING_BASE_URL: http://127.0.0.1:9
+      SPRING_AI_OPENAI_CHAT_ENABLED: "false"
+      SPRING_AI_OPENAI_EMBEDDING_ENABLED: "false"
+      RAG_ENABLED: "false"
+      OTP_EMAIL_MOCK: "true"
+      MAIL_HOST: "127.0.0.1"
+      MAIL_PORT: "9"
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      XFYUN_TTS_ENABLED: "false"
+      STT_MOCK: "true"
+    volumes:
+      - uploads-data:/data/uploads
+    ports:
+      - target: 8080
+        host_ip: 127.0.0.1
+    healthcheck:
+      test: [CMD-SHELL, "wget -qO- http://localhost:8080/actuator/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./learning-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - target: 80
+        host_ip: 127.0.0.1
+    healthcheck:
+      test: [CMD-SHELL, "wget -qO- http://localhost/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres-data:
+  redis-data:
+  uploads-data:

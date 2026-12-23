@@ -1,0 +1,164 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  frontend-quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: learning-frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: learning-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check gradual TypeScript pilot
+        run: npm run typecheck
+
+      - name: Check source UI route inventory
+        run: node scripts/ui-route-inventory.cjs --check
+
+      - name: Run unit tests
+        run: npm run test
+
+      - name: Run i18n guard
+        run: npm run test:i18n
+
+      - name: Install Chromium for existing Playwright tests
+        run: npx playwright install --with-deps chromium
+
+      # This suite owns its preview server and mocks APIs. The real audit still
+      # requires a provisioned backend and role accounts (docs/CI_VALIDATION.md).
+      - name: Run mocked responsive browser checks
+        run: npx playwright test tests/e2e/admin-pages-responsive.spec.js tests/e2e/admin-settings-lifecycle.spec.js tests/e2e/assistant-memory-edit.spec.js tests/e2e/student-quiz-lifecycle.spec.js tests/e2e/teacher-peer-review-report.spec.js tests/e2e/student-peer-lifecycle.spec.js tests/e2e/assignment-feedback.spec.js tests/e2e/assignment-submission-lifecycle.spec.js tests/e2e/teacher-quiz-publication.spec.js tests/e2e/teacher-quiz-grading.spec.js tests/e2e/teacher-quiz-list-lifecycle.spec.js tests/e2e/teacher-course-cover.spec.js tests/e2e/generated-quiz-draft.spec.js --project=chromium --reporter=line,html
+
+      - name: Preserve browser failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-browser-mock
+          path: |
+            learning-frontend/playwright-report/
+            learning-frontend/test-results/
+          retention-days: 7
+
+      - name: Build frontend
+        run: npm run build
+
+  backend-quality:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        schema: [fresh, snapshot]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: learning_smoke
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d learning_smoke"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Bootstrap PostgreSQL schema
+        if: matrix.schema == 'snapshot'
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -v ON_ERROR_STOP=1 postgresql://postgres@localhost:5432/learning_smoke -c "CREATE EXTENSION IF NOT EXISTS vector;"
+          psql -v ON_ERROR_STOP=1 postgresql://postgres@localhost:5432/learning_smoke -f learning-backend/db/schema-all.sql
+
+      - name: Run backend smoke tests
+        working-directory: learning-backend
+        env:
+          TEST_DB_URL: jdbc:postgresql://localhost:5432/learning_smoke?currentSchema=public
+          TEST_DB_USERNAME: postgres
+          TEST_DB_PASSWORD: postgres
+          TEST_DB_DRIVER: org.postgresql.Driver
+          # schema-all contains V0 core tables, but omits V3/V4 runtime tables.
+          TEST_DB_BASELINE_VERSION: ${{ matrix.schema == 'snapshot' && '0' || '7' }}
+          TEST_REDIS_HOST: localhost
+          TEST_REDIS_PORT: 6379
+          TEST_REDIS_PASSWORD:
+          TEST_AI_API_KEY: test-api-key
+          TEST_EMBEDDING_API_KEY: test-api-key
+          TEST_AI_MOCK_ENABLED: "true"
+          TEST_ALLOW_REMOTE_SERVICES: "false"
+          TEST_ALLOW_PRIMARY_DATABASE: "false"
+          # TestDataBootstrap imports fixtures after Flyway has created all tables.
+          TEST_BOOTSTRAP_DEMO_DATA: "true"
+        run: mvn -B test -Dtest=AuthorizationMatrixTest,JwtUtilTest,SchemaGovernanceGuardTest,RagControllerAuthorizationTest,FileStorageServiceTest,PodcastServiceTest,PeerReviewControllerTest,AssignmentGradeInputTest,QuizGradeFeedbackInputTest,QuizPublicationBoundaryTest,QuizPublicationIntegrationTest,QuizPublicationConcurrencyPostgresIntegrationTest,AssignmentPostgresLifecycleIntegrationTest
+
+      - name: Verify self-contained business lifecycles
+        working-directory: learning-backend
+        env:
+          TEST_DB_URL: jdbc:postgresql://localhost:5432/learning_smoke?currentSchema=public
+          TEST_DB_USERNAME: postgres
+          TEST_DB_PASSWORD: postgres
+          TEST_DB_BASELINE_VERSION: ${{ matrix.schema == 'snapshot' && '0' || '7' }}
+          TEST_REDIS_HOST: localhost
+          TEST_REDIS_PORT: 6379
+          TEST_REDIS_PASSWORD:
+          TEST_ALLOW_REMOTE_SERVICES: "false"
+          TEST_ALLOW_PRIMARY_DATABASE: "false"
+          # These cases own their fixtures; never truncate demo data during concurrency checks.
+          TEST_BOOTSTRAP_DEMO_DATA: "false"
+        run: mvn -B test -Dtest=AdminSettingsServiceTest,AdminSettingsConcurrencyPostgresIntegrationTest,CalendarPostgresIntegrationTest,StudySessionPostgresIntegrationTest,AssistantMemoryServiceTest,AssistantSessionServiceTest,AssistantMemoryLifecycleSqlTest,AssistantMemoryConfirmationHttpTest,AssistantMemoryPostgresIntegrationTest,AssistantMemoryConcurrencyPostgresIntegrationTest,AssistantSavedAssetPostgresIntegrationTest,AssistantTurnPostgresIntegrationTest,QuizPostgresLifecycleIntegrationTest,RegistrationPostgresConcurrencyIntegrationTest,ProtectedFileControllerPostgresIntegrationTest,RagVisibilityIntegrationTest,RagControllerPostgresIntegrationTest,FileReferenceLockPostgresIntegrationTest,CourseCoverReferencePostgresIntegrationTest,CourseCoverSavePostgresIntegrationTest,QuizDraftPostgresIntegrationTest
+
+      - name: Verify applied migration history
+        env:
+          PGPASSWORD: postgres
+          CI_SCHEMA_MODE: ${{ matrix.schema }}
+        run: |
+          psql -v ON_ERROR_STOP=1 -At -F ',' postgresql://postgres@localhost:5432/learning_smoke -c "SELECT version, type, success FROM flyway_schema_history ORDER BY installed_rank" > migration-history.csv
+          python3 tools/check-flyway-history.py --mode "$CI_SCHEMA_MODE" --history migration-history.csv
+
+      - name: Preserve backend verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-${{ matrix.schema }}
+          path: |
+            learning-backend/target/surefire-reports/
+            migration-history.csv
+          retention-days: 7

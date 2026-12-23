@@ -1,0 +1,82 @@
+/**
+ * Dark Mode Surface Patches
+ * Token colors live in `src/styles/tokens.css` under `[data-theme="dark"], html.dark`.
+ * Structural surface & overlay patches for dialogs, drawers, alerts, and non-tokenized elements.
+ */
+
+[data-theme="dark"] body,
+html.dark body {
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .el-overlay,
+html.dark .el-overlay {
+  background-color: rgba(6, 10, 15, 0.66);
+}
+
+[data-theme="dark"] .glass-card,
+[data-theme="dark"] .system-card,
+[data-theme="dark"] .teach-widget,
+html.dark .glass-card,
+html.dark .system-card,
+html.dark .teach-widget {
+  background-color: var(--surface-1);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .el-drawer,
+[data-theme="dark"] .el-dialog,
+[data-theme="dark"] .el-message-box,
+[data-theme="dark"] .el-popover.el-popper,
+[data-theme="dark"] .el-message,
+html.dark .el-drawer,
+html.dark .el-dialog,
+html.dark .el-message-box,
+html.dark .el-popover.el-popper,
+html.dark .el-message {
+  background-color: var(--surface-elevated);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .el-dialog__footer,
+[data-theme="dark"] .el-drawer__footer,
+html.dark .el-dialog__footer,
+html.dark .el-drawer__footer {
+  background-color: var(--surface-2);
+  border-top-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .el-alert,
+html.dark .el-alert {
+  background-color: var(--surface-2);
+  border-color: var(--border-default);
+}
+
+[data-theme="dark"] .el-descriptions__body,
+[data-theme="dark"] .el-descriptions__cell,
+html.dark .el-descriptions__body,
+html.dark .el-descriptions__cell {
+  background-color: var(--surface-1);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .el-descriptions__label,
+html.dark .el-descriptions__label {
+  background-color: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .el-skeleton__item,
+html.dark .el-skeleton__item {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--surface-3) 37%,
+    var(--surface-2) 63%
+  );
+  background-size: 400% 100%;
+}

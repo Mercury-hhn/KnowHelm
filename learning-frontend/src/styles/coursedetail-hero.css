@@ -1,0 +1,83 @@
+.course-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  background: var(--surface-1);
+  box-shadow: none;
+}
+
+.course-hero::before {
+  content: none;
+}
+
+.course-hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.course-hero__copy h1 {
+  margin: 0.5rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.course-hero__copy p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hero-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.hero-metric__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-metric__label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.course-hero__back :deep(.ep-button),
+.course-hero__back :deep(.el-button) {
+  color: var(--text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .course-hero__back :deep(.ep-button:hover),
+  .course-hero__back :deep(.el-button:hover) {
+    background: var(--surface-2);
+  }
+}

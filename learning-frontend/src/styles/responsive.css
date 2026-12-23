@@ -1,0 +1,523 @@
+/**
+ * 响应式断点系统
+ * 优化平板端（768-992px）布局
+ */
+
+/* ================================
+   Breakpoint 定义
+   ================================ */
+/*
+ * xs: 0-479px    (手机竖屏)
+ * sm: 480-639px  (手机横屏)
+ * md: 640-767px  (小平板)
+ * lg: 768-1023px (平板)
+ * xl: 1024-1279px (小桌面)
+ * 2xl: 1280px+   (大桌面)
+ */
+
+/* ================================
+   容器系统
+   ================================ */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* ================================
+   响应式 Grid 系统
+   ================================ */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* 手机：1列 */
+.grid-cols-auto {
+  grid-template-columns: 1fr;
+}
+
+/* 小平板：2列 */
+@media (min-width: 640px) {
+  .grid-cols-auto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid {
+    gap: 20px;
+  }
+}
+
+/* 平板：2-3列 */
+@media (min-width: 768px) {
+  .grid-cols-auto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 小桌面：3-4列 */
+@media (min-width: 1024px) {
+  .grid-cols-auto {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid {
+    gap: 24px;
+  }
+}
+
+/* 大桌面：4列+ */
+@media (min-width: 1280px) {
+  .grid-cols-auto {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ================================
+   平板端特殊优化 (768-1023px)
+   ================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 卡片布局优化 */
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* 侧边栏收缩 */
+  .sidebar {
+    width: 220px;
+  }
+
+  /* 表格横向滚动 */
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 导航栏调整 */
+  .nav-menu .nav-item {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  /* 表单布局 */
+  .form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-field {
+    width: 100%;
+  }
+
+  /* 模态框宽度 */
+  .modal-content {
+    width: 90%;
+    max-width: 600px;
+  }
+
+  /* 统计卡片 */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 图表容器 */
+  .chart-container {
+    min-height: 250px;
+  }
+
+  /* 页面标题 */
+  .page-title {
+    font-size: 22px;
+  }
+
+  /* 按钮组 */
+  .button-group {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 分页 */
+  .pagination {
+    justify-content: center;
+  }
+}
+
+/* ================================
+   响应式显示/隐藏工具类
+   ================================ */
+.hidden {
+  display: none !important;
+}
+
+/* 仅在手机显示 */
+@media (min-width: 640px) {
+  .sm\:hidden {
+    display: none !important;
+  }
+}
+
+/* 仅在平板及以上显示 */
+.md\:block {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .md\:hidden {
+    display: none !important;
+  }
+
+  .md\:block {
+    display: block !important;
+  }
+
+  .md\:flex {
+    display: flex !important;
+  }
+
+  .md\:grid {
+    display: grid !important;
+  }
+}
+
+/* 仅在桌面显示 */
+.lg\:block {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .lg\:hidden {
+    display: none !important;
+  }
+
+  .lg\:block {
+    display: block !important;
+  }
+
+  .lg\:flex {
+    display: flex !important;
+  }
+}
+
+/* ================================
+   响应式间距
+   ================================ */
+.p-responsive {
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  .p-responsive {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .p-responsive {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .p-responsive {
+    padding: 24px;
+  }
+}
+
+/* ================================
+   响应式文字
+   ================================ */
+.text-responsive-sm {
+  font-size: 12px;
+}
+
+.text-responsive-base {
+  font-size: 14px;
+}
+
+.text-responsive-lg {
+  font-size: 16px;
+}
+
+.text-responsive-xl {
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .text-responsive-sm {
+    font-size: 13px;
+  }
+
+  .text-responsive-base {
+    font-size: 15px;
+  }
+
+  .text-responsive-lg {
+    font-size: 17px;
+  }
+
+  .text-responsive-xl {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-sm {
+    font-size: 14px;
+  }
+
+  .text-responsive-base {
+    font-size: 16px;
+  }
+
+  .text-responsive-lg {
+    font-size: 18px;
+  }
+
+  .text-responsive-xl {
+    font-size: 24px;
+  }
+}
+
+/* ================================
+   Mobile UX 精修
+   ================================ */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .page-container {
+    width: min(100%, calc(100% - 16px));
+  }
+
+  .system-page {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .system-hero__grid,
+  .system-grid,
+  .detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stats-grid,
+  .summary-row,
+  .overview-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .system-hero,
+  .system-card,
+  .section-card,
+  .table-card,
+  .chart-card,
+  .panel,
+  .page-header,
+  .page-head {
+    border-radius: var(--radius-card);
+  }
+
+  .system-pill-tabs,
+  .page-actions,
+  .header-actions,
+  .filter-bar,
+  .toolbar,
+  .toolbar-actions,
+  .toolbar-shell,
+  .member-toolbar,
+  .dialog-toolbar,
+  .tabs-nav,
+  .button-group,
+  .action-grid {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 14px;
+  }
+
+  .system-pill-tabs::-webkit-scrollbar,
+  .page-actions::-webkit-scrollbar,
+  .header-actions::-webkit-scrollbar,
+  .filter-bar::-webkit-scrollbar,
+  .toolbar::-webkit-scrollbar,
+  .toolbar-actions::-webkit-scrollbar,
+  .toolbar-shell::-webkit-scrollbar,
+  .member-toolbar::-webkit-scrollbar,
+  .dialog-toolbar::-webkit-scrollbar,
+  .tabs-nav::-webkit-scrollbar,
+  .button-group::-webkit-scrollbar,
+  .action-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .system-pill-tabs {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .system-pill-tabs > button,
+  .page-actions > *,
+  .header-actions > *,
+  .filter-bar > *,
+  .toolbar > *,
+  .toolbar-actions > *,
+  .member-toolbar > *,
+  .dialog-toolbar > *,
+  .button-group > *,
+  .action-grid > * {
+    flex: 0 0 auto;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+
+  .system-title,
+  .page-title,
+  .page-head h1 {
+    word-break: break-word;
+  }
+
+  .el-button,
+  .ep-button,
+  .el-input__wrapper,
+  .ep-input__wrapper,
+  .el-select__wrapper,
+  .ep-select__wrapper,
+  .el-textarea__inner,
+  .ep-textarea__inner {
+    min-height: 44px;
+  }
+
+  .table-container,
+  .chart-container,
+  .table-card,
+  .chart-card,
+  .table-cards {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chart-container {
+    min-height: 220px;
+  }
+
+  .el-dialog,
+  .ep-dialog {
+    width: min(calc(100vw - 16px), 640px) !important;
+    margin: max(24px, env(safe-area-inset-top)) auto
+      max(16px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .el-dialog__header,
+  .ep-dialog__header {
+    padding: 18px 18px 0;
+  }
+
+  .el-dialog__body,
+  .ep-dialog__body {
+    max-height: min(68vh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px;
+  }
+
+  .el-drawer,
+  .ep-drawer {
+    width: min(100vw, 420px) !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .page-container {
+    width: min(100%, calc(100% - 12px));
+  }
+
+  .stats-grid,
+  .summary-row,
+  .overview-grid,
+  .quick-actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .system-hero,
+  .system-card,
+  .section-card,
+  .table-card,
+  .chart-card,
+  .panel,
+  .page-header,
+  .page-head {
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: var(--radius-card);
+  }
+
+  .system-pill-tabs > button,
+  .page-actions > *,
+  .header-actions > *,
+  .filter-bar > *,
+  .toolbar > *,
+  .toolbar-actions > *,
+  .member-toolbar > *,
+  .dialog-toolbar > *,
+  .button-group > *,
+  .action-grid > * {
+    min-width: max-content;
+  }
+}

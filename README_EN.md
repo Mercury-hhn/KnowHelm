@@ -23,6 +23,7 @@
   <a href="#architecture--grounded-rag-pipeline">Architecture</a> ·
   <a href="#multi-role-capabilities">Capabilities</a> ·
   <a href="#tech-stack--engineering-quality">Tech Stack & Quality</a> ·
+  <a href="#quick-start">Quick Start</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -33,7 +34,7 @@
 </div>
 
 > [!NOTE]
-> This repository is the public **product showcase and architecture overview** for **KnowHelm (Zhihang Academy / 知航学苑)**. The full application source code is maintained privately. Every screenshot below is rendered by the actual frontend codebase in headless Chromium against realistic mock fixtures (not live production databases or real accounts). The UI labels in these captures reflect the Simplified Chinese locale (`zh-CN`); full `zh-CN` / `en-US` internationalization is built in.
+> This repository now publishes the cleaned, **full-stack open-source codebase** for **KnowHelm (Zhihang Academy / 知航学苑)**—including frontend, backend, tests, Docker Compose, and core documentation (published on a clean history without local debug artifacts). Screenshots below are rendered from the actual frontend codebase in headless Chromium against mock fixtures; live LLM, embedding, email, and speech providers require your own keys configured from `.env.example`. The UI labels in these captures reflect the Simplified Chinese locale (`zh-CN`); full `zh-CN` / `en-US` internationalization is built in.
 
 ---
 
@@ -208,6 +209,74 @@ flowchart LR
 
 ---
 
+## Quick Start
+
+### Prerequisites
+
+- **Node.js** `20.19+` or `22.12+` with `npm`
+- **Java 17** & **Maven** (or run via Docker Compose)
+- **PostgreSQL 16 + `pgvector`** and **Redis 7**
+
+### 1. Configure Environment Variables
+
+```bash
+cp .env.example .env
+```
+
+Generate a random Base64-encoded `JWT_SECRET` (at least 32 random bytes) and update database, Redis, and optional AI / mail / TTS settings as needed. **Never commit real `.env` files or API keys.**
+
+### Option A: Docker Compose (Local Demo)
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://localhost:5173` for the frontend; the backend API listens on `http://localhost:8080`.
+
+> **Note**: `docker-compose.yml` enables `AI_MOCK_ENABLED=true` and disables `RAG_ENABLED` by default for quick local evaluation. **Do not use it directly in production.**
+
+### Option B: Run from Source
+
+```bash
+# 1. Start backend (requires PostgreSQL/pgvector & Redis, port 8080)
+cd learning-backend
+mvn spring-boot:run
+
+# 2. Start frontend (new terminal, port 5173 proxying /api, /files, /ws to 127.0.0.1:8080)
+cd learning-frontend
+npm ci
+npm run dev
+```
+
+### Verification Commands
+
+Run inside `learning-frontend/`:
+
+```bash
+npm run typecheck                                # Gradual TypeScript check
+npm run test                                     # Vitest unit tests
+npm run test:i18n                                # Hardcoded i18n static guard
+node scripts/ui-route-inventory.cjs --check      # Route inventory check
+npm run build                                    # Production build
+```
+
+### Repository Structure
+
+```text
+KnowHelm/
+├── learning-frontend/        # Vue 3 + Vite 7 app, Vitest unit tests & Playwright E2E
+├── learning-backend/         # Spring Boot 3.3.4 API, Flyway migrations, Docker & scripts
+├── docs/                     # Dev, API, security, DB governance & CI docs
+├── assets/                   # 10 verified README UI screenshots
+├── .github/workflows/ci.yml  # Frontend & backend CI pipelines
+├── docker-compose.yml        # Local multi-service stack example
+├── .env.example              # Environment variable template
+├── PRODUCT.md                # Product scope & acceptance criteria
+└── DESIGN.md                 # Paper-and-Ink design system spec
+```
+
+---
+
 ## Roadmap
 
 - [x] **Paper-and-Ink Full-Site Redesign**: Refreshed student/teacher light workspaces, admin dark governance console, and split authentication pages under unified **KnowHelm / 知航学苑** branding
@@ -220,5 +289,5 @@ flowchart LR
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/Mercury-hhn">Mercury</a> · KnowHelm (Zhihang Academy) Product & Architecture Showcase</sub>
+  <sub>Maintained by <a href="https://github.com/Mercury-hhn">Mercury</a> · KnowHelm (Zhihang Academy) Open-Source AI Learning Platform</sub>
 </div>

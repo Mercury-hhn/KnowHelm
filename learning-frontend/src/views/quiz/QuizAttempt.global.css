@@ -1,0 +1,28 @@
+.student-quiz-confirm {
+  --el-font-size-base: 0.875rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.student-quiz-confirm .el-message-box__title {
+  line-height: 1.4;
+}
+
+.student-quiz-confirm .el-message-box__message p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.student-quiz-confirm .el-message-box__btns {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.student-quiz-confirm .el-button {
+  font-size: 0.875rem;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.4;
+  padding-block: 8px;
+}

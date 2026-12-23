@@ -1,0 +1,235 @@
+.teach-resources-page {
+  padding: 20px;
+}
+
+.page-header,
+.resource-card,
+.empty-state,
+.dialog-banner {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.page-header {
+  padding: 16px;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.1);
+  background: var(--surface-1);
+  gap: 12px;
+}
+
+.header-actions {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  text-wrap: pretty;
+}
+
+.metric-chip {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.metric-chip strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.course-select,
+.upload-btn,
+.empty-upload-btn,
+.more-btn {
+  min-height: 44px;
+}
+
+.course-select :deep(.el-select__wrapper),
+.dialog-select :deep(.el-select__wrapper),
+.resource-edit-form :deep(.el-input__wrapper),
+.resource-edit-form :deep(.el-textarea__inner) {
+  min-height: 44px;
+}
+
+.upload-btn,
+.empty-upload-btn {
+  border-radius: var(--radius-base);
+}
+
+.resource-card {
+  min-height: 88px;
+  gap: 12px;
+}
+
+.resource-card:hover {
+  transform: translateY(-1px);
+}
+
+.resource-name,
+.resource-meta,
+.resource-tags {
+  text-wrap: pretty;
+}
+
+.more-btn {
+  width: 44px;
+  height: 44px;
+}
+
+.empty-state {
+  padding: 32px 20px;
+}
+
+.dialog-banner {
+  padding: 12px 14px;
+  background: var(--surface-1);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-btn,
+  .resource-card,
+  .more-btn {
+    transition-property: background, border-color, box-shadow, color, opacity;
+  }
+}
+
+@media (forced-colors: active) {
+  .page-header,
+  .resource-card,
+  .empty-state,
+  .dialog-banner {
+    forced-color-adjust: auto;
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .upload-btn,
+  .empty-upload-btn,
+  .more-btn,
+  .course-select :deep(.el-select__wrapper),
+  .dialog-select :deep(.el-select__wrapper) {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+}
+.teach-resources-page {
+  color: var(--text-primary);
+  background: var(--surface-base);
+}
+.resource-card,
+.page-header {
+  background: var(--surface-1);
+  border-color: var(--border-light);
+}
+.upload-queue {
+  padding: 16px;
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.upload-queue li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}
+.upload-queue li > span {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.upload-queue button {
+  font-size: 0.875rem;
+  min-height: 44px;
+  white-space: normal;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.course-select :deep(.el-select__wrapper),
+.dialog-select :deep(.el-select__wrapper) {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-light);
+}
+.course-select :deep(.el-select__selected-item),
+.dialog-select :deep(.el-select__selected-item) {
+  color: var(--text-primary) !important;
+}
+
+.course-select :deep(.el-select__wrapper),
+.dialog-select :deep(.el-select__wrapper),
+.resource-edit-form :deep(.el-form-item__label) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.resource-edit-form :deep(.el-form-item__label) {
+  height: auto;
+}
+
+:global(.resource-owned-dialog .dialog-banner strong),
+:global(.resource-owned-dialog .el-button),
+:global(.resource-owned-dialog .el-input__inner),
+:global(.resource-owned-dialog .el-textarea__inner),
+:global(.resource-owned-dialog .el-select__wrapper) {
+  font-size: 0.875rem;
+}
+:global(.resource-owned-dialog .el-form-item__label),
+:global(.resource-owned-dialog .dialog-banner p) {
+  /* The shared legacy dialog rule uses !important with a fixed px size. */
+  font-size: 0.75rem !important;
+  height: auto;
+  line-height: 1.5;
+}
+:global(.resource-owned-dialog .el-button) {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.course-select :deep(.el-select__input-wrapper.is-hidden),
+:global(.resource-owned-dialog .el-select__input-wrapper.is-hidden) {
+  /* Preserve the native combobox, which shared legacy styles hide. */
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  visibility: visible !important;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.course-select :deep(.el-select__input-wrapper.is-hidden .el-select__input),
+:global(
+  .resource-owned-dialog .el-select__input-wrapper.is-hidden .el-select__input
+) {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: auto;
+}

@@ -1,0 +1,467 @@
+.role-shell {
+  min-height: 100dvh;
+  display: flex;
+  --mobile-bottom-nav-viewport-inset: 0px;
+  --mobile-shell-header-height: 64px;
+  color: var(--text-primary);
+  background: var(--surface-base);
+}
+
+.role-shell__sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 232px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--shell-sidebar-bg);
+  border-right: 1px solid var(--shell-sidebar-border);
+  transition: width var(--transition-base);
+}
+
+.role-shell__sidebar.is-collapsed {
+  width: 72px;
+}
+
+.role-shell__brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.role-shell__sidebar.is-collapsed .role-shell__brand-row {
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+.role-shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.role-shell__brand-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-shell__mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--color-seal);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.role-shell__collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .role-shell__collapse-btn:hover {
+    background: var(--surface-3);
+    color: var(--text-primary);
+  }
+}
+
+.role-shell__sidebar nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.role-shell__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.shell-nav__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shell-nav__label {
+  margin: 0;
+  padding: 4px 10px 4px;
+  font-size: var(--font-size-2xs);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.shell-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shell-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.shell-nav.is-collapsed .shell-nav__link {
+  justify-content: center;
+  padding: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell-nav__link:hover {
+    background: var(--surface-3);
+    color: var(--text-primary);
+  }
+}
+
+.shell-nav__link.is-active,
+.shell-nav__link[aria-current="page"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.shell-nav__icon {
+  flex-shrink: 0;
+}
+
+.shell-nav__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.role-shell__identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--shell-sidebar-border);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-xs);
+}
+
+.role-shell__identity.is-collapsed {
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+.role-shell__identity-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary-soft);
+  flex-shrink: 0;
+}
+
+.role-shell__identity-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.role-shell__identity-meta strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-shell__identity-meta span {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-2xs);
+}
+
+.role-shell__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.role-shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 32px;
+  background: var(--surface-base);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.role-shell__heading {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.role-shell__heading :deep(.el-breadcrumb__inner),
+.role-shell__heading :deep(.el-breadcrumb__inner a) {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.role-shell__heading :deep(.el-breadcrumb__item:last-child .el-breadcrumb__inner) {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.role-shell__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.role-shell .el-button,
+.role-shell__notice,
+.role-shell-drawer .el-button,
+.role-shell-drawer .el-drawer__close-btn {
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-shell .role-shell__nav-trigger {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 0;
+}
+
+.role-shell__theme-btn {
+  padding: 0 12px;
+}
+
+.role-shell__notice {
+  position: relative;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--surface-1);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .role-shell__notice:hover {
+    color: var(--text-primary);
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+}
+
+.role-shell__notice-dot {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-seal);
+  border: 1.5px solid var(--surface-1);
+}
+
+.role-shell .role-shell__account {
+  gap: 8px;
+  max-width: 240px;
+  padding: 4px 12px 4px 6px;
+}
+
+.role-shell__account-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+  font-size: var(--font-size-xs);
+}
+
+.role-shell__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary-soft);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  overflow: hidden;
+}
+
+.role-shell__content {
+  min-width: 0;
+  padding: 28px 36px 40px;
+  overflow-x: clip;
+  flex: 1 1 auto;
+}
+
+.role-shell__content-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.role-shell__menu-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+}
+
+.role-shell-popup :deep(.el-dropdown-menu__item) {
+  min-height: 44px;
+  font-size: var(--font-size-sm);
+}
+
+.role-shell-popup :deep(.el-dropdown-menu__item.is-danger) {
+  color: var(--color-danger);
+}
+
+.role-shell__drawer-signout {
+  width: 100%;
+}
+
+.role-shell__nickname-form {
+  display: grid;
+  gap: 8px;
+}
+
+.role-shell__nickname-form label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.role-shell__nickname-error {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+}
+
+.role-shell :is(a, button):focus-visible,
+.role-shell-drawer :is(a, button):focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+:global(.role-shell-drawer .el-drawer__body) {
+  padding: 8px 12px;
+}
+
+@media (max-width: 992px) {
+  .role-shell .role-shell__header {
+    gap: 8px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  }
+
+  .role-shell__heading {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .role-shell__actions {
+    margin-left: auto;
+  }
+
+  .role-shell__account-name {
+    display: none;
+  }
+
+  .role-shell .role-shell__content {
+    padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-shell *,
+  .role-shell-drawer *,
+  .role-shell-popup * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .role-shell :is(a, button),
+  .role-shell-drawer :is(a, button) {
+    forced-color-adjust: auto;
+  }
+
+  .role-shell [aria-current="page"],
+  .role-shell-drawer [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+
+  .role-shell__header,
+  .role-shell__sidebar {
+    border-color: CanvasText !important;
+  }
+}

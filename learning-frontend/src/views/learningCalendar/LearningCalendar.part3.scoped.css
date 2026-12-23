@@ -1,0 +1,288 @@
+.agenda-event strong {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.agenda-event time,
+.agenda-event span {
+  color: var(--text-secondary);
+}
+.event-item {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.event-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.edit-btn {
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.delete-btn,
+.close-btn,
+.nav-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.btn:disabled,
+.edit-btn:disabled,
+.delete-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+.modal-content {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  width: min(32rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+}
+.modal-content .modal-header h3,
+.modal-content label {
+  color: var(--text-primary);
+}
+.event-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.form-group,
+.form-row {
+  min-width: 0;
+}
+.form-group :deep(.el-input__wrapper),
+.form-group :deep(.el-select__wrapper),
+.form-group :deep(.el-textarea__inner) {
+  background: var(--surface-2) !important;
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+.form-group :deep(.el-input__inner),
+.form-group :deep(.el-select__selected-item),
+.form-group :deep(.el-textarea__inner) {
+  color: var(--text-primary);
+}
+.form-control {
+  max-width: 100%;
+}
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .calendar-insights {
+    grid-template-columns: 1fr;
+  }
+  .day-cell {
+    min-height: 44px;
+    padding: 0.25rem;
+  }
+  .day-detail {
+    padding: 1rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+.calendar-nav,
+.weekday-header,
+.summary-item,
+.event-item,
+.no-events {
+  background: var(--surface-2);
+  border-color: var(--border-light);
+}
+.weekday-header span,
+.nav-btn,
+.close-btn,
+.event-time,
+.event-type,
+.no-events,
+.calendar-state p {
+  color: var(--text-secondary);
+}
+.summary-item {
+  color: var(--primary);
+}
+.event-item {
+  display: flex;
+  flex-wrap: wrap;
+}
+.event-time {
+  flex: 0 0 auto;
+}
+.event-content {
+  flex: 1 1 12rem;
+}
+.modal-overlay {
+  padding: 1rem;
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, 1fr);
+}
+.modal-content {
+  max-height: 100%;
+  align-self: center;
+}
+.calendar-header .system-kicker {
+  color: var(--primary);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+.form-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.form-group :deep(.el-select__selected-item),
+.form-group :deep(.el-textarea__inner) {
+  font-size: 0.875rem;
+}
+.form-group :deep(.el-select__selected-item:not(.is-hidden)) {
+  position: static;
+  transform: none;
+  white-space: normal !important;
+  overflow: visible !important;
+  line-height: 1.5;
+}
+.form-group :deep(.el-select__input-wrapper.is-hidden) {
+  display: flex !important;
+}
+.el-select-dropdown__item {
+  height: auto;
+  min-height: 44px;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  white-space: normal;
+}
+:global(.learning-calendar-date-popper .el-date-picker) {
+  /* Keep an open popper within its measured position while text is enlarged. */
+  width: min(384px, calc(100vw - 2rem)) !important;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+:global(.learning-calendar-date-popper .el-picker-panel__content) {
+  width: auto;
+  margin: 0.5rem;
+}
+:global(.learning-calendar-date-popper .el-date-picker__header-label) {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+:global(.learning-calendar-date-popper .el-date-table) {
+  font-size: 0.75rem;
+}
+:global(.learning-calendar-date-popper .el-month-table),
+:global(.learning-calendar-date-popper .el-year-table) {
+  font-size: 0.75rem;
+}
+:global(
+  .learning-calendar-date-popper .el-month-table .el-date-table-cell__text
+),
+:global(
+  .learning-calendar-date-popper .el-year-table .el-date-table-cell__text
+) {
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  line-height: 1.5;
+  padding: 0.25rem;
+  color: var(--text-primary);
+}
+:global(
+  .learning-calendar-date-popper
+    .el-month-table
+    td.current
+    .el-date-table-cell__text
+),
+:global(
+  .learning-calendar-date-popper
+    .el-year-table
+    td.current
+    .el-date-table-cell__text
+) {
+  background: #195d92;
+  color: #fff;
+}
+:global(
+  .learning-calendar-date-popper
+    .el-date-table
+    td.today:not(.current)
+    .el-date-table-cell__text
+) {
+  color: var(--primary);
+}
+:global(.learning-calendar-date-popper .el-date-table th) {
+  font-size: 0.75rem !important;
+}
+:global(.learning-calendar-date-popper .el-date-table td),
+:global(.learning-calendar-date-popper .el-date-table-cell) {
+  height: max(44px, 2rem) !important;
+}
+:global(.learning-calendar-date-popper .el-date-table-cell) {
+  display: grid;
+  place-items: center;
+}
+:global(
+  .learning-calendar-date-popper
+    .el-date-table
+    td
+    .el-date-table-cell
+    .el-date-table-cell__text
+) {
+  position: static;
+  width: 1.75em !important;
+  height: 1.75em !important;
+  line-height: 1.75 !important;
+  white-space: nowrap;
+  transform: none;
+}
+:global(.learning-calendar-time-popper .el-time-panel) {
+  width: min(14rem, calc(100vw - 2rem));
+}
+:global(.learning-calendar-time-popper .el-time-spinner__item),
+:global(.learning-calendar-time-popper .el-time-panel__btn) {
+  font-size: 0.75rem;
+}
+:global(.learning-calendar-time-popper .el-time-panel__footer) {
+  height: auto;
+  min-height: 44px;
+}
+:global(.learning-calendar-time-popper .el-time-panel__btn) {
+  min-height: 44px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+:global(.learning-calendar-time-popper .el-time-spinner__item) {
+  color: var(--text-secondary);
+}
+:global(
+  .learning-calendar-time-popper
+    .el-time-spinner__item:hover:not(.is-disabled):not(.is-active)
+) {
+  background: var(--surface-2);
+}
+:global(.learning-calendar-time-popper .el-time-spinner__item.is-active) {
+  color: var(--text-primary);
+}
+:global(.learning-calendar-time-popper .el-time-panel__btn.confirm) {
+  color: var(--primary);
+}

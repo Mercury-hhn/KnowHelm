@@ -1,0 +1,392 @@
+/**
+ * 统一过渡动画库
+ * 提供 fade, slide, scale 等常用动画
+ */
+
+/* ===============================
+   1. Fade 渐变动画
+   =============================== */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--motion-duration-standard) var(--ease-out-quart);
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Extended fade with timing variations */
+.fade-fast-enter-active,
+.fade-fast-leave-active {
+  transition: opacity var(--motion-duration-quick) var(--ease-out-quart);
+}
+.fade-fast-enter-from,
+.fade-fast-leave-to {
+  opacity: 0;
+}
+
+.fade-slow-enter-active,
+.fade-slow-leave-active {
+  transition: opacity var(--motion-duration-emphasis) var(--ease-out-quint);
+}
+.fade-slow-enter-from,
+.fade-slow-leave-to {
+  opacity: 0;
+}
+
+/* ===============================
+   2. Slide 滑动动画
+   =============================== */
+
+/* Slide Up */
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(var(--motion-distance-lg));
+}
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(calc(var(--motion-distance-md) * -1));
+}
+
+/* Slide Down */
+.slide-down-enter-active,
+.slide-down-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.slide-down-enter-from {
+  opacity: 0;
+  transform: translateY(calc(var(--motion-distance-lg) * -1));
+}
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(var(--motion-distance-md));
+}
+
+/* Slide Left */
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.slide-left-enter-from {
+  opacity: 0;
+  transform: translateX(var(--motion-distance-lg));
+}
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(calc(var(--motion-distance-md) * -1));
+}
+
+/* Slide Right */
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translateX(calc(var(--motion-distance-lg) * -1));
+}
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(var(--motion-distance-md));
+}
+
+/* ===============================
+   3. Scale 缩放动画
+   =============================== */
+.scale-enter-active,
+.scale-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.scale-enter-from,
+.scale-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.scale-up-enter-active,
+.scale-up-leave-active {
+  transition:
+    opacity var(--motion-duration-emphasis) var(--ease-out-quint),
+    transform var(--motion-duration-emphasis) var(--ease-out-quint);
+}
+.scale-up-enter-from {
+  opacity: 0;
+  transform: scale(0.95);
+}
+.scale-up-leave-to {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+/* ===============================
+   4. Zoom 效果
+   =============================== */
+.zoom-enter-active,
+.zoom-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.zoom-enter-from,
+.zoom-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* ===============================
+   6. Flip 翻转动画
+   =============================== */
+.flip-enter-active,
+.flip-leave-active {
+  transition:
+    opacity var(--motion-duration-emphasis) var(--ease-out-quint),
+    transform var(--motion-duration-emphasis) var(--ease-out-quint);
+  backface-visibility: visible;
+}
+.flip-enter-from {
+  opacity: 0;
+  transform: perspective(400px) rotateX(90deg);
+}
+.flip-leave-to {
+  opacity: 0;
+  transform: perspective(400px) rotateX(-90deg);
+}
+
+/* ===============================
+   7. Expand 展开动画
+   =============================== */
+.expand-enter-active,
+.expand-leave-active {
+  transition:
+    opacity var(--motion-duration-emphasis) var(--ease-out-quint),
+    max-height var(--motion-duration-emphasis) var(--ease-out-quint),
+    padding-top var(--motion-duration-emphasis) var(--ease-out-quint),
+    padding-bottom var(--motion-duration-emphasis) var(--ease-out-quint);
+  overflow: hidden;
+}
+.expand-enter-from,
+.expand-leave-to {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ===============================
+   8. List 列表动画
+   =============================== */
+.list-enter-active,
+.list-leave-active {
+  transition:
+    opacity var(--motion-duration-standard) var(--ease-out-quart),
+    transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+.list-enter-from {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+.list-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+.list-move {
+  transition: transform var(--motion-duration-standard) var(--ease-out-quart);
+}
+
+/* Staggered list animation */
+.stagger-enter-active {
+  transition:
+    opacity var(--motion-duration-emphasis) var(--ease-out-quint),
+    transform var(--motion-duration-emphasis) var(--ease-out-quint);
+}
+.stagger-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* ===============================
+   9. 全局实用动画类
+   =============================== */
+
+/* Spin 旋转效果 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Shake 抖动效果 */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+.animate-shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+/* FadeInUp 淡入上浮 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeInUp {
+  animation: fadeInUp var(--motion-duration-entrance) var(--ease-out-quint)
+    forwards;
+}
+
+/* Stateful motion utilities for task surfaces. */
+.motion-pressable {
+  transition:
+    transform var(--motion-duration-quick) var(--ease-out-quart),
+    box-shadow var(--motion-duration-standard) var(--ease-out-quart),
+    border-color var(--motion-duration-standard) var(--ease-out-quart),
+    background var(--motion-duration-standard) var(--ease-out-quart);
+}
+
+.motion-pressable:hover {
+  transform: translateY(-1px);
+}
+
+.motion-pressable:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.motion-focus-pull {
+  transition:
+    border-color var(--motion-duration-standard) var(--ease-out-quart),
+    box-shadow var(--motion-duration-standard) var(--ease-out-quart),
+    background var(--motion-duration-standard) var(--ease-out-quart);
+}
+
+.motion-focus-pull:focus-within,
+.motion-focus-pull:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.motion-list-stagger > * {
+  animation: fadeInUp var(--motion-duration-emphasis) var(--ease-out-quint) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 42ms);
+}
+
+/* ===============================
+   10. 延迟动画
+   =============================== */
+.delay-75 {
+  animation-delay: 75ms;
+}
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-150 {
+  animation-delay: 150ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+.delay-700 {
+  animation-delay: 700ms;
+}
+.delay-1000 {
+  animation-delay: 1000ms;
+}
+
+/* ===============================
+   11. Duration 动画时长
+   =============================== */
+.duration-75 {
+  animation-duration: 75ms;
+  transition-duration: 75ms;
+}
+.duration-100 {
+  animation-duration: 100ms;
+  transition-duration: 100ms;
+}
+.duration-150 {
+  animation-duration: 150ms;
+  transition-duration: 150ms;
+}
+.duration-200 {
+  animation-duration: 200ms;
+  transition-duration: 200ms;
+}
+.duration-300 {
+  animation-duration: 300ms;
+  transition-duration: 300ms;
+}
+.duration-500 {
+  animation-duration: 500ms;
+  transition-duration: 500ms;
+}
+.duration-700 {
+  animation-duration: 700ms;
+  transition-duration: 700ms;
+}
+.duration-1000 {
+  animation-duration: 1000ms;
+  transition-duration: 1000ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-pressable,
+  .motion-focus-pull,
+  .motion-list-stagger > *,
+  .animate-spin,
+  .animate-shake,
+  .animate-fadeInUp {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .motion-pressable,
+  .motion-focus-pull {
+    transition-property:
+      background, border-color, box-shadow, color, opacity !important;
+  }
+}

@@ -1,0 +1,202 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  application:
+    name: learning-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  datasource:
+    # PostgreSQL 配置
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/learning?currentSchema=public}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:your_db_password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      initialization-fail-timeout: 0
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:5000}
+      validation-timeout: ${DB_VALIDATION_TIMEOUT_MS:1000}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:200MB}
+      max-request-size: ${MAX_REQUEST_SIZE:200MB}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:your_redis_password}
+      timeout: ${REDIS_COMMAND_TIMEOUT:5s}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:5s}
+  cache:
+    type: redis
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+  ai:
+    openai:
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+      api-key: ${AI_API_KEY:}
+      chat:
+        enabled: ${SPRING_AI_OPENAI_CHAT_ENABLED:${SPRING_AI_OPENAI_ENABLED:false}}
+        options:
+          model: ${AI_MODEL:deepseek-chat}
+          temperature: 0.2
+          stream: true
+      embedding:
+        enabled: ${SPRING_AI_OPENAI_EMBEDDING_ENABLED:false}
+        api-key: ${EMBEDDING_API_KEY:${AI_API_KEY:}}
+        base-url: ${EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+        options:
+          model: ${EMBEDDING_MODEL:text-embedding-v4}
+          dimensions: 1536
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  health:
+    mail:
+      enabled: ${MANAGEMENT_HEALTH_MAIL_ENABLED:false}
+
+storage:
+  local-path: ${STORAGE_ROOT:${user.home}/learning_uploads}
+  public-prefix: /files/
+  public-enabled: ${STORAGE_PUBLIC_ENABLED:true}
+  document-cleanup:
+    orphan-scan-enabled: ${STORAGE_ORPHAN_SCAN_ENABLED:true}
+    orphan-min-age: ${STORAGE_ORPHAN_MIN_AGE:24h}
+    orphan-scan-limit: ${STORAGE_ORPHAN_SCAN_LIMIT:100}
+
+jwt:
+  blacklist-enabled: true
+  secret: ${JWT_SECRET:your_jwt_secret_base64_encoded}
+  expireMinutes: ${JWT_EXPIRE_MINUTES:180}             # default 3 hours
+  refreshExpireMinutes: ${REFRESH_TOKEN_EXPIRE_MINUTES:10080} # default 7 days
+
+otp:
+  channel: ${OTP_DEFAULT_CHANNEL:email}
+  expireMinutes: ${OTP_EXPIRE_MINUTES:10}
+  rateLimitSeconds: ${OTP_RATE_LIMIT_SECONDS:60}
+  ipRateLimitSeconds: ${OTP_IP_RATE_LIMIT_SECONDS:30}
+  email:
+    from: ${MAIL_FROM:${spring.mail.username}}
+    subject: 个性化学习平台验证码
+    provider: ${OTP_EMAIL_PROVIDER:QQ_SMTP}
+    mock: ${OTP_EMAIL_MOCK:false}
+  sms:
+    provider: ${OTP_SMS_PROVIDER:CONSOLE_MOCK}
+
+stt:
+  # Mock transcription is opt-in; production must never present fixed text as a real transcript.
+  mock: ${STT_MOCK:false}
+  max-file-bytes: ${STT_MAX_FILE_BYTES:10485760}
+  rate-limit-per-minute: ${STT_RATE_LIMIT_PER_MINUTE:5}
+  timeout-seconds: ${STT_TIMEOUT_SECONDS:60}
+  host: ${STT_HOST:iat-api.xfyun.cn}
+  path: ${STT_PATH:/v2/iat}
+  language: ${STT_LANGUAGE:zh_cn}
+  domain: ${STT_DOMAIN:iat}
+  accent: ${STT_ACCENT:mandarin}
+  format: ${STT_FORMAT:audio/L16;rate=16000}
+  vad-eos: ${STT_VAD_EOS:5000}
+  app-id: ${STT_APP_ID:}
+  api-key: ${STT_API_KEY:}
+  api-secret: ${STT_API_SECRET:}
+
+ai:
+  mock-enabled: ${AI_MOCK_ENABLED:false}
+  timeout-millis: ${AI_TIMEOUT_MILLIS:15000}
+  history-max: ${AI_HISTORY_MAX:10}
+  rerank:
+    enabled: ${AI_RERANK_ENABLED:true}
+    gray-percent: ${AI_RERANK_GRAY_PERCENT:100}
+    max-candidates: ${AI_RERANK_MAX_CANDIDATES:8}
+
+admin:
+  user-status:
+    memory-fallback-enabled: ${ADMIN_USER_STATUS_MEMORY_FALLBACK_ENABLED:false}
+
+assistant:
+  features:
+    workspace: ${ASSISTANT_FEATURE_WORKSPACE:true}
+    context: ${ASSISTANT_FEATURE_CONTEXT:true}
+    activity: ${ASSISTANT_FEATURE_ACTIVITY:true}
+    save: ${ASSISTANT_FEATURE_SAVE:true}
+    memory:
+      enabled: ${ASSISTANT_MEMORY_ENABLED:true}
+      suggestions: ${ASSISTANT_MEMORY_SUGGESTIONS_ENABLED:true}
+      application: ${ASSISTANT_MEMORY_APPLICATION_ENABLED:true}
+
+rag:
+  enabled: ${RAG_ENABLED:true}
+  mock: false
+  top-k: ${RAG_TOP_K:6}
+  embedding-dim: ${RAG_EMBEDDING_DIM:1536}
+  max-content-size: ${RAG_MAX_CONTENT_SIZE:1MB}
+  search:
+    enabled: ${RAG_SEARCH_ENABLED:true}
+    top-k: ${RAG_SEARCH_TOP_K:6}
+    ivfflat-probes: ${RAG_SEARCH_IVFFLAT_PROBES:16}
+    distance-threshold: ${RAG_SEARCH_DISTANCE_THRESHOLD:1.05}
+    keyword-fallback-enabled: ${RAG_SEARCH_KEYWORD_FALLBACK_ENABLED:true}
+    keyword-supplement-enabled: ${RAG_SEARCH_KEYWORD_SUPPLEMENT_ENABLED:true}
+    keyword-term-max: ${RAG_SEARCH_KEYWORD_TERM_MAX:6}
+    keyword-supplement-min-results: ${RAG_SEARCH_KEYWORD_SUPPLEMENT_MIN_RESULTS:2}
+    ai-rerank-enabled: ${RAG_SEARCH_AI_RERANK_ENABLED:true}
+    ai-rerank-max-candidates: ${RAG_SEARCH_AI_RERANK_MAX_CANDIDATES:6}
+    deduplicate-threshold: ${RAG_SEARCH_DEDUPLICATE_THRESHOLD:0.82}
+    rerank-snippet-max-length: ${RAG_SEARCH_RERANK_SNIPPET_MAX_LENGTH:260}
+
+knowledge-graph:
+  extract-timeout-millis: ${KNOWLEDGE_GRAPH_EXTRACT_TIMEOUT_MILLIS:45000}
+  search:
+    keyword-fallback-enabled: ${KNOWLEDGE_GRAPH_SEARCH_KEYWORD_FALLBACK_ENABLED:true}
+
+app:
+  auth:
+    teacher-invite-code: ${TEACHER_INVITE_CODE:TEACH-2026}
+  schema-runtime-upgrade:
+    enabled: false
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173}
+
+
+logging:
+  level:
+    root: WARN
+    org.springframework: WARN
+    org.mybatis: WARN
+    com.example.learning: WARN
+
+# 讯飞TTS配置
+xfyun:
+  tts:
+    enabled: ${XFYUN_TTS_ENABLED:false}
+    app-id: ${XFYUN_APP_ID:}
+    api-key: ${XFYUN_API_KEY:}
+    api-secret: ${XFYUN_API_SECRET:}
+    host: ${XFYUN_TTS_HOST:tts-api.xfyun.cn}
+    path: ${XFYUN_TTS_PATH:/v2/tts}
+    voice: ${XFYUN_TTS_VOICE:x4_xiaoyan}
+    speed: ${XFYUN_TTS_SPEED:50}
+    volume: ${XFYUN_TTS_VOLUME:50}
+    pitch: ${XFYUN_TTS_PITCH:50}
+    timeout-seconds: ${XFYUN_TTS_TIMEOUT_SECONDS:60}
+

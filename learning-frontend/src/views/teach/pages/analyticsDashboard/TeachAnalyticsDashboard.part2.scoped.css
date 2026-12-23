@@ -1,0 +1,398 @@
+.heatmap-legend__swatch {
+  width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-primary-soft-strong);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.24);
+}
+
+.chart-container--trend {
+  height: 280px;
+}
+
+.chart-container--heatmap {
+  height: 240px;
+}
+
+.chart-container--compact {
+  height: 220px;
+}
+
+.chart-empty {
+  min-height: 150px;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(var(--color-primary-rgb), 0.18);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+}
+
+.chart-empty--compact {
+  min-height: 132px;
+}
+
+.chart-empty strong {
+  color: var(--color-text);
+  font-size: 0.9375rem;
+}
+
+.chart-empty span {
+  line-height: 1.65;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-input {
+  width: 150px;
+}
+
+.control-input--compact {
+  width: 120px;
+}
+
+.evaluation-summary,
+.evaluation-cohorts,
+.evaluation-feature-list,
+.evaluation-course-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.evaluation-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.evaluation-summary__item,
+.evaluation-cohort,
+.evaluation-feature,
+.evaluation-course {
+  padding: 16px;
+  border-radius: var(--radius-base);
+  background: rgba(var(--color-primary-rgb), 0.04);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.08);
+}
+
+.evaluation-summary__item span,
+.evaluation-cohort__title,
+.evaluation-feature small,
+.evaluation-course small {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.evaluation-summary__item strong,
+.evaluation-cohort strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.22rem;
+  font-family: var(--font-heading);
+  color: var(--color-text);
+}
+
+.evaluation-cohorts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.evaluation-cohort {
+  display: grid;
+  gap: 12px;
+}
+
+.evaluation-cohort small {
+  line-height: 1.6;
+}
+
+.evaluation-lift-list,
+.evaluation-feature__metrics,
+.evaluation-course__metrics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.evaluation-lift-list {
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--color-text-secondary);
+}
+
+.evaluation-feature-list,
+.evaluation-course-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.evaluation-feature,
+.evaluation-course {
+  display: grid;
+  gap: 8px;
+}
+
+.evaluation-feature__head,
+.evaluation-course__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.evaluation-feature__head strong,
+.evaluation-course__head strong {
+  color: var(--color-text);
+}
+
+.evaluation-feature__head span,
+.evaluation-course__head span,
+.evaluation-feature__metrics span,
+.evaluation-course__metrics span {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.focus-list,
+.roster-list,
+.section-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.section-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.focus-list {
+  list-style: none;
+  padding: 0;
+}
+
+.focus-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+.focus-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-top: 0.6em;
+  flex-shrink: 0;
+}
+
+.focus-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.focus-metric {
+  padding: 12px;
+  border-radius: var(--radius-base);
+  background: rgba(var(--color-primary-rgb), 0.04);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.08);
+}
+
+.focus-metric__label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.focus-metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-family: var(--font-heading);
+  color: var(--color-text);
+}
+
+.roster-item,
+.section-item {
+  padding: 12px;
+  border-radius: var(--radius-base);
+  background: rgba(var(--color-primary-rgb), 0.04);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.08);
+}
+
+.copilot-list {
+  display: grid;
+  gap: 16px;
+}
+
+.copilot-item {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-base);
+  background: rgba(var(--color-primary-rgb), 0.04);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.08);
+}
+
+.copilot-item__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.copilot-item__course {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.copilot-block,
+.copilot-message,
+.copilot-evidence {
+  display: grid;
+  gap: 8px;
+}
+
+.copilot-block__label {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.copilot-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.copilot-chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(var(--color-danger-rgb), 0.08);
+  color: var(--color-danger);
+  font-size: 0.75rem;
+}
+
+.copilot-chip--soft {
+  background: rgba(var(--color-primary-rgb), 0.08);
+  color: var(--color-primary);
+}
+
+.copilot-action-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--color-text-secondary);
+}
+
+.copilot-message p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.copilot-evidence__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.copilot-evidence__item {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.12);
+  background: var(--surface-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.copilot-evidence__item strong {
+  color: var(--color-text);
+  font-size: 0.75rem;
+}
+
+.copilot-evidence__item small {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.roster-item__head strong,
+.section-item__head strong {
+  color: var(--color-text);
+}
+
+.roster-status--risk {
+  background: rgba(var(--color-danger-rgb), 0.12);
+  color: var(--color-danger);
+}
+
+.roster-meta,
+.section-item small {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.roster-progress,
+.section-item__meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.roster-progress__track,
+.section-item__meter {
+  flex: 1;
+}
+
+.roster-progress__track,
+.section-item__meter {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--color-primary-rgb), 0.08);
+  overflow: hidden;
+}
+
+.roster-progress__track span,
+.section-item__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.empty-state {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(var(--color-primary-rgb), 0.18);
+  background: rgba(var(--color-primary-rgb), 0.04);
+  color: var(--color-text-secondary);
+}

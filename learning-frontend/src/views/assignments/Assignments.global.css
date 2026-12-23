@@ -1,0 +1,42 @@
+.assignment-dialog,
+.assignment-discard-confirm {
+  --el-font-size-base: 0.875rem;
+  --el-font-size-small: 0.8125rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.assignment-dialog .el-dialog__title,
+.assignment-discard-confirm .el-message-box__title {
+  line-height: 1.4;
+}
+
+.assignment-dialog .el-form-item__label {
+  font-size: 0.875rem !important;
+  height: auto;
+  line-height: 1.5;
+}
+
+.assignment-dialog .el-button,
+.assignment-discard-confirm .el-button {
+  font-size: 0.875rem;
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.4;
+  padding-block: 8px;
+}
+
+.assignment-dialog .el-textarea__inner,
+.assignment-discard-confirm .el-message-box__message p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.assignment-dialog .el-dialog__footer,
+.assignment-discard-confirm .el-message-box__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}

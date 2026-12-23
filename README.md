@@ -23,6 +23,7 @@
   <a href="#系统架构与-grounded-rag-主链路">系统架构</a> ·
   <a href="#三端核心能力矩阵">三端能力</a> ·
   <a href="#技术栈与工程质量">技术栈与工程质量</a> ·
+  <a href="#快速开始">快速开始</a> ·
   <a href="#路线图">路线图</a>
 </p>
 
@@ -33,7 +34,7 @@
 </div>
 
 > [!NOTE]
-> 本仓库为 **KnowHelm（知航学苑）** 的公开产品展示与架构说明仓库（完整业务源码私有维护）。全部界面截图均由当前前端源码配合仿真业务数据在真实无头浏览器中渲染输出，不代表真实数据库或生产环境账号数据。
+> 本仓库现已开源 **KnowHelm（知航学苑）** 的完整前后端源码、测试套件、Docker 编排与核心技术文档（采用干净提交发布，不包含历史调试产物）。下方全部界面截图均由当前前端源码配合仿真业务数据在真实无头浏览器中渲染输出；接入真实 AI 对话、向量嵌入、邮件与语音能力需按 `.env.example` 自备密钥。
 
 ---
 
@@ -208,6 +209,74 @@ flowchart LR
 
 ---
 
+## 快速开始
+
+### 环境依赖
+
+- **Node.js** `20.19+` 或 `22.12+` 与 `npm`
+- **Java 17** 与 **Maven**（或直接使用 Docker Compose）
+- **PostgreSQL 16 + `pgvector`** 与 **Redis 7**
+
+### 1. 配置环境变量
+
+```bash
+cp .env.example .env
+```
+
+请至少生成并填入一个长度 ≥ 32 字节（Base64 编码）的 `JWT_SECRET`，并按本地环境调整数据库、Redis 与可选的 AI / 邮件 / 语音配置。**请勿提交真实 `.env` 文件或任何密钥。**
+
+### 方式 A：Docker Compose 一键启动（本地演示）
+
+```bash
+docker compose up -d --build
+```
+
+启动后访问前端 `http://localhost:5173`，后端 API 默认监听 `http://localhost:8080`。
+
+> **提示**：根目录 `docker-compose.yml` 默认开启 `AI_MOCK_ENABLED=true` 且关闭 `RAG_ENABLED` 以便开箱体验，**不可直接用于生产环境**。
+
+### 方式 B：本地源码分别启动
+
+```bash
+# 1. 启动后端（先确保 PostgreSQL/pgvector 与 Redis 已就绪，默认 8080）
+cd learning-backend
+mvn spring-boot:run
+
+# 2. 启动前端（新开终端，默认 5173 并代理 /api、/files、/ws 至 127.0.0.1:8080）
+cd learning-frontend
+npm ci
+npm run dev
+```
+
+### 常用检查命令
+
+在 `learning-frontend/` 目录下执行：
+
+```bash
+npm run typecheck                                # TypeScript 试点类型检查
+npm run test                                     # Vitest 单元测试
+npm run test:i18n                                # 硬编码中文静态扫描门禁
+node scripts/ui-route-inventory.cjs --check      # 路由清单一致性校验
+npm run build                                    # 生产构建
+```
+
+### 仓库结构
+
+```text
+KnowHelm/
+├── learning-frontend/        # Vue 3 + Vite 7 前端源码、Vitest 单测与 Playwright E2E
+├── learning-backend/         # Spring Boot 3.3.4 后端源码、Flyway 迁移、Docker 与脚本
+├── docs/                     # 开发、API、安全、数据库治理与 CI 验证文档
+├── assets/                   # README 实机界面截图（10 张）
+├── .github/workflows/ci.yml  # 前后端 CI 工作流
+├── docker-compose.yml        # 本地多服务一键编排示例
+├── .env.example              # 环境变量配置模板
+├── PRODUCT.md                # 产品需求与验收边界
+└── DESIGN.md                 # Paper-and-Ink 设计系统规范
+```
+
+---
+
 ## 路线图
 
 - [x] **Paper-and-Ink 纸墨风全站重构**：完成学生 / 教师浅色工作台、管理员深色治理台与分栏认证页改造，全站品牌统一为「知航学苑」
@@ -220,5 +289,5 @@ flowchart LR
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/Mercury-hhn">Mercury</a> · KnowHelm（知航学苑）Product & Architecture Showcase</sub>
+  <sub>Maintained by <a href="https://github.com/Mercury-hhn">Mercury</a> · KnowHelm（知航学苑）Open-Source AI Learning Platform</sub>
 </div>

@@ -1,0 +1,51 @@
+.quiz-editor-dialog {
+  --el-font-size-base: 0.875rem;
+  --el-font-size-small: 0.8125rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.quiz-editor-dialog .el-form-item__label {
+  height: auto;
+  font-size: 0.875rem !important;
+  line-height: 1.5;
+}
+
+.quiz-editor-dialog .el-textarea__inner,
+.quiz-editor-dialog .el-select__wrapper,
+.quiz-editor-dialog .el-button {
+  font-size: 0.875rem;
+}
+
+.quiz-editor-dialog .el-button {
+  height: auto;
+  min-height: 2.5rem;
+  white-space: normal;
+}
+
+.quiz-editor-dialog .el-table .cell {
+  line-height: 1.5;
+}
+
+.quiz-scope-popper {
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+
+.quiz-scope-popper .el-select-dropdown {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+
+.quiz-scope-popper .el-select-dropdown__item {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+}
+
+.quiz-scope-popper .el-select-dropdown__item.is-selected {
+  background: #195d92 !important;
+  color: #fff !important;
+}

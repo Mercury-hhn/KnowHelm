@@ -1,0 +1,393 @@
+.podcasts-generate-form :deep(input::placeholder),
+.podcasts-generate-form :deep(textarea::placeholder) {
+  color: var(--text-secondary) !important;
+  opacity: 1;
+}
+
+.podcasts-generate-footer__submit,
+.podcasts-detail-footer__play,
+.workspace-action--primary,
+.focus-card__btn {
+  background: var(--color-primary) !important;
+  color: var(--text-inverse) !important;
+}
+
+.podcasts-generate-footer__cancel,
+.podcasts-detail-footer__cancel,
+.podcasts-detail-footer__delete {
+  background: var(--surface-2) !important;
+  color: var(--text-primary) !important;
+}
+.podcasts-generate-form :deep(.el-input__count-inner),
+.podcasts-generate-form :deep(.el-input__count),
+.podcasts-generate-form :deep(.el-textarea__count) {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+.podcast-head :deep(.el-tag),
+.detail-meta :deep(.el-tag) {
+  color: var(--text-secondary) !important;
+  background: var(--surface-2) !important;
+  border-color: var(--border-light);
+}
+
+.podcasts-generate-form :deep(.el-input__wrapper),
+.podcasts-generate-form :deep(.el-textarea__inner),
+.podcasts-generate-form :deep(.el-select__wrapper) {
+  background: var(--surface-2) !important;
+  color: var(--text-primary) !important;
+}
+.podcasts-generate-form :deep(.el-input__inner),
+.podcasts-generate-form :deep(.el-select__selected-item),
+.podcasts-generate-form :deep(.el-form-item__label) {
+  color: var(--text-primary) !important;
+}
+.podcasts-detail-footer,
+.podcasts-generate-footer,
+.podcast-actions {
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .podcast-card,
+  .skeleton-card {
+    animation: none;
+  }
+}
+
+.podcasts-page {
+  --color-text: var(--text-primary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-tertiary);
+  --color-surface: var(--surface-1);
+  --color-surface-strong: var(--surface-2);
+  --color-primary: var(--primary);
+  --color-primary-rgb: var(--primary-rgb);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.podcasts-page :deep(.student-course-context__title),
+.podcasts-page :deep(.student-metric-rail__value) {
+  line-height: 1.35;
+}
+
+.podcasts-page :deep(.student-metric-rail__label) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.podcasts-page :deep(.podcasts-detail-dialog),
+.podcasts-page :deep(.podcasts-generate-dialog) {
+  padding: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.podcasts-page :deep(.el-dialog__body) {
+  padding: 16px !important;
+  font-size: 1rem;
+}
+
+.podcasts-page :deep(.el-dialog__header) {
+  padding: 20px 16px 0 !important;
+}
+
+.podcasts-page :deep(.el-dialog__footer) {
+  padding: 0 16px 20px !important;
+}
+
+.podcasts-page :deep(.el-dialog__title) {
+  /* These route-local rules override the existing global dialog contract. */
+  font-size: 1.55rem !important;
+  line-height: 1.35 !important;
+  padding-right: 40px;
+}
+
+.podcasts-page :deep(.el-button:not(.is-link):not(.is-text)) {
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 0.875rem !important;
+  font-size: 0.875rem;
+  line-height: 1.5 !important;
+  white-space: normal;
+}
+
+.podcasts-detail-footer :deep(.el-button + .el-button),
+.podcasts-generate-footer :deep(.el-button + .el-button) {
+  margin-left: 0;
+}
+
+.podcast-head :deep(.el-tag),
+.detail-meta :deep(.el-tag) {
+  height: auto;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.detail-body :deep(.evidence-cards__label),
+.detail-body :deep(.evidence-cards__empty strong),
+.detail-body :deep(.evidence-cards__empty p),
+.detail-body :deep(.evidence-cards__item strong),
+.detail-body :deep(.evidence-cards__item small),
+.detail-body :deep(.evidence-cards__item em) {
+  font-size: 0.75rem;
+}
+
+.podcasts-generate-form :deep(.el-form-item__label) {
+  height: auto;
+  font-size: 0.75rem !important;
+  line-height: 1.5;
+}
+
+.podcasts-generate-form :deep(.el-form-item__content) {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.podcasts-generate-form :deep(.el-input__inner),
+.podcasts-generate-form :deep(.el-textarea__inner),
+.podcasts-generate-form :deep(.el-select__wrapper) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.podcasts-generate-form :deep(.el-input__inner) {
+  height: auto;
+  min-height: 2.5rem;
+}
+
+.podcasts-generate-form :deep(.el-textarea__inner) {
+  padding-bottom: 2rem;
+}
+
+.podcasts-generate-form :deep(.el-input__count),
+.podcasts-generate-form :deep(.el-input__count-inner) {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.podcasts-generate-form :deep(.el-select__wrapper) {
+  min-width: 0;
+  height: auto;
+}
+
+.podcasts-generate-form :deep(.el-select__selected-item:not(.is-hidden)) {
+  position: static;
+  transform: none;
+  max-width: 100%;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.podcasts-generate-form :deep(.el-select__input-wrapper.is-hidden) {
+  /* Preserve Element's transparent keyboard input despite the global rule. */
+  display: flex !important;
+}
+
+/* ElOption retains this page's scope when its popup is teleported. */
+.el-select-dropdown__item {
+  max-width: min(28rem, calc(100vw - 2rem));
+  font-size: 0.875rem !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--text-primary) !important;
+}
+
+.el-select-dropdown__item.is-selected {
+  color: var(--text-primary) !important;
+  background: var(--surface-2) !important;
+}
+
+.workspace-header,
+.content-panel {
+  border: var(--glass-border);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-card);
+}
+
+.workspace-header {
+  border-radius: var(--radius-card);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  box-shadow: none;
+}
+
+.workspace-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.workspace-overview :deep(.student-metric-rail) {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.workspace-overview :deep(.student-metric-rail__item) {
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  gap: 4px;
+}
+
+.workspace-overview__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.workspace-action {
+  min-height: 40px;
+  border-radius: var(--radius-md);
+  padding: 0 16px;
+}
+
+.workspace-action--primary {
+  box-shadow: none;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  border: var(--glass-border);
+  background: rgba(248, 251, 255, 0.94);
+}
+
+.metric-card span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.metric-card strong {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-text);
+}
+
+.metric-card small {
+  color: var(--color-text-secondary);
+}
+
+.focus-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.14);
+  background: var(--color-primary-soft);
+}
+
+.focus-card__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.focus-card__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+.focus-card__copy strong {
+  color: var(--color-text);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.focus-card__copy p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.focus-card__btn {
+  justify-self: start;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.content-panel {
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: none;
+}
+
+.content-error {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--color-danger-rgb), 0.14);
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.content-error strong {
+  color: var(--text-primary);
+}
+
+.content-error p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.loading-list,
+.podcasts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+
+.skeleton-card {
+  height: 220px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-strong) 25%,
+    var(--color-bg-alt) 50%,
+    var(--color-surface-strong) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton 1.5s infinite;
+}

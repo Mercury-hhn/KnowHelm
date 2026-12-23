@@ -1,0 +1,32 @@
+.course-discussion-drawer .el-drawer {
+  max-width: 100vw;
+}
+.course-discussion-drawer .el-drawer__body,
+.course-discussion-drawer .el-button,
+.course-discussion-drawer .el-textarea .el-input__count,
+.course-discussion-drawer .el-input__inner {
+  font-size: 1rem;
+}
+.course-discussion-drawer .el-drawer__title {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.course-discussion-drawer .el-tag {
+  font-size: 0.875rem;
+  white-space: normal;
+}
+.course-discussion-drawer .el-button {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}
+.course-discussion-drawer .el-drawer__close-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.course-discussion-drawer .comment-composer__actions {
+  flex-wrap: wrap;
+}
+.course-discussion-drawer .community-drawer__body {
+  overflow-wrap: anywhere;
+}

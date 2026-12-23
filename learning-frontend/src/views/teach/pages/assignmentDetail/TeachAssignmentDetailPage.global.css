@@ -1,0 +1,23 @@
+.assignment-review-dialog {
+  --el-font-size-base: 0.875rem;
+  --el-font-size-small: 0.8125rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.assignment-review-dialog .el-form-item__label {
+  height: auto;
+  font-size: 0.875rem !important;
+  line-height: 1.5;
+}
+
+.assignment-review-dialog .el-textarea__inner,
+.assignment-review-dialog .el-button {
+  font-size: 0.875rem;
+}
+
+.assignment-review-dialog .el-button {
+  height: auto;
+  min-height: 2.5rem;
+  white-space: normal;
+}
