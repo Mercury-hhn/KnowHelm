@@ -4,88 +4,221 @@
 
 **AI 原生在线学习、课程知识图谱与三端协同教学平台**
 
-[![Vue 3](https://img.shields.io/badge/Vue-3-18181B?style=flat-square&logo=vuedotjs&logoColor=4FC08D)](https://vuejs.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.4-18181B?style=flat-square&logo=springboot&logoColor=6DB33F)](https://spring.io/projects/spring-boot)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-18181B?style=flat-square&logo=postgresql&logoColor=4169E1)](https://github.com/pgvector/pgvector)
-[![Redis](https://img.shields.io/badge/Redis-Cache_&_Session-18181B?style=flat-square&logo=redis&logoColor=DC382D)](https://redis.io/)
-[![Playwright](https://img.shields.io/badge/Playwright-E2E_Verified-18181B?style=flat-square&logo=playwright&logoColor=2EAD33)](https://playwright.dev/)
+<p>
+  <b>简体中文</b> · <a href="./README_EN.md">English</a>
+</p>
+
+<p>
+  <a href="https://vuejs.org/"><img alt="Vue 3" src="https://img.shields.io/badge/Vue-3.4-18181B?style=flat-square&logo=vuedotjs&logoColor=4FC08D" /></a>
+  <a href="https://spring.io/projects/spring-boot"><img alt="Spring Boot 3.3.4" src="https://img.shields.io/badge/Spring_Boot-3.3.4-18181B?style=flat-square&logo=springboot&logoColor=6DB33F" /></a>
+  <a href="https://github.com/pgvector/pgvector"><img alt="PostgreSQL + pgvector" src="https://img.shields.io/badge/PostgreSQL-pgvector-18181B?style=flat-square&logo=postgresql&logoColor=4169E1" /></a>
+  <a href="https://redis.io/"><img alt="Redis" src="https://img.shields.io/badge/Redis-Cache_&_Session-18181B?style=flat-square&logo=redis&logoColor=DC382D" /></a>
+  <a href="https://vitest.dev/"><img alt="Vitest 988 Passed" src="https://img.shields.io/badge/Vitest-988_Passed-18181B?style=flat-square&logo=vitest&logoColor=6E9F18" /></a>
+  <a href="https://playwright.dev/"><img alt="Playwright 59 Routes" src="https://img.shields.io/badge/Playwright-59--Route_Audited-18181B?style=flat-square&logo=playwright&logoColor=2EAD33" /></a>
+</p>
+
+<p>
+  <a href="#为什么是-knowhelm">核心差异</a> ·
+  <a href="#三端真实界面画廊">界面画廊</a> ·
+  <a href="#系统架构与-grounded-rag-主链路">系统架构</a> ·
+  <a href="#三端核心能力矩阵">三端能力</a> ·
+  <a href="#技术栈与工程质量">技术栈与工程质量</a> ·
+  <a href="#路线图">路线图</a>
+</p>
+
+<br />
+
+<img src="assets/student-home.png" alt="KnowHelm 知航学苑学生工作台首页" width="96%" />
 
 </div>
 
-> **项目说明**：本仓库为 **KnowHelm（知航学苑）** 的产品展示与功能说明仓库（完整业务源码私有维护）。下方全部界面截图均由前端真实源码渲染输出。
+> [!NOTE]
+> 本仓库为 **KnowHelm（知航学苑）** 的公开产品展示与架构说明仓库（完整业务源码私有维护）。全部界面截图均由当前前端源码配合仿真业务数据在真实无头浏览器中渲染输出，不代表真实数据库或生产环境账号数据。
 
 ---
 
-## 一、项目简介
+## 为什么是 KnowHelm
 
-**KnowHelm（知航学苑）** 是一套面向 **学生、教师与平台管理员** 的全栈 AI 原生在线教学与学习服务平台。它不只是把课程视频、作业和考试搬到网页上，而是围绕 **「学得进去、问得可信、教得高效、管得清晰」** 四个核心诉求，把 **可溯源课程 AI 助手（Grounded RAG）**、**学习路径与间隔复习**、**教师智能出题与学情预警** 以及 **平台级审计治理** 整合到了同一套现代化工作台中。
+传统在线学习平台擅长管课程、交作业、记成绩，却很难回答「这段结论到底出自讲义哪一页」；而通用 AI 聊天壳虽能顺畅对话，却缺乏课程权限隔离、学情上下文与教学治理闭环。**KnowHelm（知航学苑）** 将可信检索增强生成（Grounded RAG）、知识图谱、学习闭环与三端协同收束在同一套工作台中：
+
+| 对比维度 | 传统在线教学平台 | 通用 AI 聊天壳 | **KnowHelm · 知航学苑** |
+| :--- | :---: | :---: | :--- |
+| **可信溯源与权限边界** | 无 AI 问答或仅外链工具 | 自由生成，易越权或产生幻觉 | **课程权限隔离检索 + 切片级引用校验 + 证据不足拒答** |
+| **学习闭环整合** | 课程、作业、测验分散 | 仅单次对话，无进度追踪 | **工作台 + 默认 AI 智能排序课程 + 知识图谱 + 错题与互评一体** |
+| **教师智能协同** | 纯手工出题与事后统计 | 需人工反复复制课件粘贴 | **待批改队列 + 学情风险预警 + 按章节 AI 出题 / 仿制试卷** |
+| **平台 RAG 与审计治理** | 缺少知识库与 AI 治理 | 黑盒提示词，无索引状态 | **深色知识库控制台（切片数 / `READY` / `PARTIAL` 续跑）+ 全量操作日志** |
+| **视觉系统与无障碍** | 模板化高饱和后台风 | 单一聊天气泡界面 | **Paper-and-Ink 纸墨学术风 + 浅/深双主题 + 4px 栅格 + 中英双语 i18n** |
 
 ---
 
-## 二、真实界面预览
+## 三端真实界面画廊
 
-### 1. 学生端：学习工作台首页 & 可信 AI 助手
+### 学生端 · 纸墨浅色学习工作台
+
+首屏聚合近 7 天学习时长、待处理作业、课程平均进度、学习趋势柱状图与月度日程；AI 助手支持对话与右侧会话/记忆/已保存草稿同屏协同，课程中心内置默认 **AI 智能排序** 与多维筛选，交互知识图谱打通概念关联、资源定位与助教提问。
 
 <p align="center">
-  <img src="assets/student-home.png" alt="学生端学习工作台首页" width="96%" />
-  <br/>
-  <sub>学生端首页：一屏聚合近 7 天学习时长、待处理作业、课程平均进度、学习趋势分析柱状图与个人日程，支持 <code>Ctrl+K</code> 全局搜索与深浅主题切换。</sub>
+  <img src="assets/assistant-desktop.png" alt="AI 学习助手与会话/记忆/已保存资产工作区" width="96%" />
+  <br />
+  <sub><b>AI 学习助手</b>：支持课程上下文切换、快捷指令（概念解释 / 内容总结 / 生成题目 / 题目解析）、引用资料与需用户显式确认的 <b>Human-in-the-Loop</b> 记忆机制。</sub>
 </p>
 
-<p align="center">
-  <img src="assets/assistant-desktop.png" alt="可信 AI 学习助手与证据工作区" width="96%" />
-  <br/>
-  <sub>可信 AI 助手（Grounded RAG）：对话正文与右侧「证据工作区」分离呈现，每条结论强制附带课程资料切片编号与精确原文位置；证据不足或策略拒绝时绝不编造替代答案。</sub>
-</p>
-
-### 2. 学生端：课程中心 & 沉浸式资料学习页
-
-| 课程中心（进度衔接建议 + 多维筛选） | 沉浸式资源学习页（在线预览 + 计时 + 笔记 + 随堂自测） |
+| 课程中心（默认 AI 智能排序 + 多维筛选） | 课程交互知识图谱（节点筛选 + 资源/章节/提问联动） |
 | :---: | :---: |
-| ![课程中心](assets/courses-desktop.png) | ![沉浸式资源学习页](assets/resource-study-desktop.png) |
+| ![课程中心](assets/courses-desktop.png) | ![课程交互知识图谱](assets/knowledge-graph.png) |
 
-### 3. 教师端与管理员端：教学预警工作台 & 平台治理中心
+### 教师端 · 智能教学与出题协同台
 
-| 教师工作台（待批改队列 + 学情风险预警 + AI 出题入口） | 管理员工作台（账号治理 + 审计日志 + 资源与系统配置） |
+围绕「先处理最紧急的批改任务，再看课程风险预警与教学动态」组织信息密度；AI 出题工作台支持「按章节生成」与「仿制试卷」双模式，并默认联动答案复核与课件依据核对。
+
+| 教师工作台（待批改队列 + 风险预警 + 教学活动流） | AI 出题工作台（章节速选 + 难度/题型/自动复核） |
 | :---: | :---: |
-| ![教师工作台](assets/teacher-overview.png) | ![管理员工作台](assets/admin-dashboard.png) |
+| ![教师工作台](assets/teacher-overview.png) | ![AI 出题工作台](assets/teacher-question-studio.png) |
+
+### 管理员端 · 深色平台与知识库治理台
+
+治理端采用低眩光岩灰深色表面，面向高频扫描与运维决策设计。系统概览直出最新账号队列、治理动作时间线与模块指标；AI 知识库管理集中管控入库资料、可检索文档、切片分布、`READY` / `PARTIAL` 续跑解析与重建索引。
+
+| 管理员系统概览（深色模式 · 账号队列与治理动作） | AI 知识库 RAG 治理（深色模式 · 切片与可见性管控） |
+| :---: | :---: |
+| ![管理员系统概览](assets/admin-dashboard-dark.png) | ![AI 知识库 RAG 治理](assets/admin-rag-dark.png) |
+
+<details>
+<summary><b>展开查看更多实机页面（统一分栏登录入口 / 测验详情与批阅）</b></summary>
+
+<br />
+
+| 统一分栏登录入口（账号 / 手机 / 邮箱 + 深浅与双语切换） | 测验详情与批阅（提交记录 + 客观/主观题分值明细） |
+| :---: | :---: |
+| ![统一分栏登录入口](assets/auth-login.png) | ![测验详情与批阅](assets/teacher-quiz-detail.png) |
+
+</details>
 
 ---
 
-## 三、核心功能详细介绍
+## 系统架构与 Grounded RAG 主链路
 
-### 1. 学生端：从「找课学」到「学懂并复习」的完整闭环
-- **个性化学习工作台**：自动统计近 7 天有效学习时长、全站学习排名与待办截止提醒，结合课程进度给出“继续学习”的直达入口。
-- **沉浸式资源学习**：单页集成文档/视频预览、实时学习会话计时器、自动保存的学习笔记、完成进度清单与随堂自测题，学完即测即记录。
-- **可信 AI 学习助手**：
-  - 支持在「知识模式（基于课程资料溯源回答）」与「通用模式」间按需切换；
-  - 后端基于 `PostgreSQL + pgvector` 召回当前课程范围内的资料切片并二次重排，输出 SSE 流式回答的同时在右侧证据栏展示精确引用出处与版本；
-  - 支持中途停止生成、断点续接，以及需要学生显式确认才入库的 Human-in-the-Loop 学习记忆。
-- **学习强化工具箱**：内置学习路径规划、同伴互评任务、自动错题本、间隔复习、学习日历、课程音频（Podcasts）、成就中心与实时私信/公告。
+### 1. 系统总体分层架构
 
-### 2. 教师端：减负增效的数字化教学协同台
-- **教学概览与学情风险预警**：登录后首屏直出“待批改作业队列”和“高风险预警”（自动识别作业完成率偏低、活跃度下降与缺勤风险学生），帮助教师第一时间精准干预。
-- **课程与知识资产编排**：支持课程与班级管理、教学资源上传与 RAG 切片预处理、可视化课程知识图谱搭建。
-- **智能出题与在线测验**：结合课程知识资产提供 AI 辅助出题工作流，支持在线测验发布、自动/人工混合阅卷与多维教学数据分析。
+```mermaid
+flowchart TB
+    subgraph Client["前端应用层 (Vue 3 SPA / PWA)"]
+        SUI["学生工作台 (浅色纸墨)"]
+        TUI["教师协同台 (浅色纸墨)"]
+        AUI["管理员治理台 (深色岩灰)"]
+    end
 
-### 3. 管理员端：规范可控的平台运营与审计治理
-- **账号与角色治理**：统一管理学生、教师与管理员多角色权限（基于 Spring Security + JWT / OTP），提供新账号治理队列与批量导入支持。
-- **全量内容与审计监控**：对课程、班级、教学资源、公告、系统配置实行统一管控，保留完整操作日志、内容审核记录与可追溯治理动作。
+    subgraph Edge["接入与安全层 (Spring Boot 3.3.4)"]
+        SEC["Spring Security (JWT / OTP / RBAC)"]
+        REST["REST API (/api)"]
+        RT["WebSocket STOMP (/ws) & SSE 流式推送"]
+        FILE["资源与媒体访问 (/files)"]
+    end
+
+    subgraph Domain["核心业务与 AI 编排域"]
+        LEARN["课程 / 章节 / 资源 / 学习路径 / 错题"]
+        TEACH["作业 / 互评 / 测验 / 批阅 / 学情预警"]
+        GOV["用户角色 / 内容审核 / 公告 / 操作日志"]
+        AI["AI 助手 / 智能出题 / 课程重排 / 知识图谱"]
+    end
+
+    subgraph Data["数据与基础设施"]
+        PG["PostgreSQL + pgvector (业务 + 向量一体化)"]
+        REDIS["Redis (缓存 / 会话 / 验证码)"]
+        STORE["文件存储 (课件 / PDF / 音视频)"]
+        LLM["外部 LLM / Embedding 服务"]
+    end
+
+    SUI --> Edge
+    TUI --> Edge
+    AUI --> Edge
+    SEC --> REST
+    REST --> Domain
+    RT --> AI
+    RT --> GOV
+    FILE --> STORE
+    LEARN --> PG
+    TEACH --> PG
+    GOV --> PG
+    AI --> PG
+    AI --> LLM
+    SEC --> REDIS
+    Domain --> REDIS
+```
+
+### 2. Grounded RAG 可信问答与 HITL 记忆闭环
+
+```mermaid
+flowchart LR
+    Q["学生提问 (课程作用域)"] --> AUTH["权限校验 (课程可见 / 公开 / 私有)"]
+    AUTH --> RET["pgvector 向量召回 + 关键词筛选"]
+    RET --> RR["候选切片加权重排 (Rerank)"]
+    RR --> GATE{"证据是否充分?"}
+    GATE -- "否" --> REFUSE["返回证据不足提示 (禁止编造)"]
+    GATE -- "是" --> SSE["SSE 流式输出 + 切片引用绑定"]
+    SSE --> DRAFT["保存为草稿 / 记忆建议 (HITL)"]
+    DRAFT --> CONFIRM["用户显式确认后方可入库"]
+```
 
 ---
 
-## 四、技术栈与工程质量
+## 三端核心能力矩阵
 
-| 维度 | 核心选型与工程实践 |
-| --- | --- |
-| **前端架构** | Vue 3 · Vite 7 · Vue Router · Pinia · Element Plus · Vue I18n（中英切换）· 响应式桌面/移动端适配 |
-| **后端架构** | Java 17 · Spring Boot 3.3.4 · Spring Security（JWT / OTP）· MyBatis-Plus · Flyway 数据库版本迁移 |
-| **数据与实时通信** | PostgreSQL + `pgvector`（业务数据与向量检索一体化）· Redis · WebSocket（STOMP）· SSE 流式输出 |
-| **AI 检索与编排** | 课程权限隔离检索 · 向量召回与加权重排（Rerank）· 证据链引用校验 · 活跃流式会话注册表 · HITL 记忆 |
-| **测试与交付** | Vitest 单元测试 · Playwright 端到端 UI/无障碍/响应式回归测试 · Docker Compose 一键编排 |
+| 角色端 | 核心模块 | 代表能力说明 |
+| :--- | :--- | :--- |
+| **学生端** | 学习工作台 · 课程中心 · AI 助手 · 强化工具 | 近 7 天学习时长与趋势图、月度日程；课程中心默认 **AI 智能排序** 与状态筛选；可溯源 AI 助手（会话/记忆/已保存草稿同屏）；交互式课程知识图谱；学习路径、课程音频、错题本、同伴互评、私信与公告 |
+| **教师端** | 教学概览 · 作业测验 · 知识资产 · AI 出题 | 首屏待批改作业队列与学情风险预警；课程/班级/章节/资源编排与 RAG 切片联动；按章节生成与仿制试卷双模式 AI 出题（支持自动答案复核与插图开关）；在线测验提交记录与客观/主观混合批阅；教学活动流与数据分析 |
+| **管理员端** | 平台概览 · 账号治理 · RAG 知识库 · 审计 | 学生/教师/管理员多角色权限与账号队列管理；课程、班级、资源、公告与系统开关统一配置；AI 知识库管理（文档解析状态、切片数、权限可见性分布、`PARTIAL` 续跑与重建索引）；内容审核与全量操作日志追踪 |
+
+---
+
+## 技术栈与工程质量
+
+| 维度 | 核心选型 |
+| :--- | :--- |
+| **前端架构** | Vue 3.4 · Vite 7 · Vue Router · Pinia · Element Plus · Vue I18n（中英双语）· ECharts · D3 · Three.js |
+| **后端架构** | Java 17 · Spring Boot 3.3.4 · Spring Security（JWT / OTP）· Spring AI · MyBatis-Plus · Flyway |
+| **数据与实时通信** | PostgreSQL + `pgvector` · Redis · WebSocket（STOMP）· SSE 流式输出 |
+| **AI 检索与编排** | 课程权限隔离检索 · 向量召回与重排（Rerank）· 证据链引用校验 · HITL 记忆与草稿确认 |
+| **工程测试与交付** | Vitest · Playwright · ESLint / Prettier · 自定义 i18n 硬编码门禁 · Docker Compose |
+
+<details>
+<summary><b>展开查看 Paper-and-Ink 设计系统规范</b></summary>
+
+- **双态色阶语义**：学习与教学端使用低视觉疲劳的暖宣纸浅色基调（`Paper & Ink`），管理员高频治理台提供低眩光岩灰深色表面（`Slate Dark`），全站统一遵循 CSS 变量 Token。
+- **像素与排版秩序**：统一 `4px` 空间栅格、同心圆角（Concentric Radii）、表格等宽数字（`tabular-nums`），严禁无意义的紫蓝渐变、卡片套卡片与过度动效。
+- **可访问性与国际化**：目标对齐 `WCAG 2.1 AA`，核心交互目标满足 `44×44px` 触控尺寸，支持 `200%` 文本缩放、`390 / 768 / 1440px` 响应式与 `prefers-reduced-motion` 降级；中英双语通过独立静态扫描门禁守卫。
+
+</details>
+
+<details>
+<summary><b>展开查看最新前端验证快照（Batch A–E 全站收官）</b></summary>
+
+| 检查维度 | 验证结果 |
+| :--- | :--- |
+| **硬编码中文扫描（`test:i18n`）** | `19` 个核心文件扫描通过（`0` 违规） |
+| **生产构建（`vite build`）** | 通过（`5,190` 模块转换完成） |
+| **反模板视觉检测（`impeccable detect`）** | `[]`（`0` 告警） |
+| **单元测试（Vitest）** | `121 / 121` 测试文件 · `988 / 988` 用例全绿 |
+| **真浏览器 59 路由审计（Playwright）** | **`57 / 59` 达到 `px = 0`** · `50 / 59` 像素与留白全 0 · `0` 横向溢出 · `0` 列失衡 · `0` 运行时错误 · `0` 旧品牌残留 |
+
+<sub>注：剩余 `2` 条带轻微像素提示的路由（`/admin/profile`、`px=2`；`/leaderboard`、`px=1`）均系既有视觉契约测试显式锁定，刻意保持未动。上述结果来自当前前端源码配合仿真 API 数据验证，不等同于真实生产数据库或第三方 LLM 服务联调验收。</sub>
+
+</details>
+
+---
+
+## 路线图
+
+- [x] **Paper-and-Ink 纸墨风全站重构**：完成学生 / 教师浅色工作台、管理员深色治理台与分栏认证页改造，全站品牌统一为「知航学苑」
+- [x] **59 条业务路由像素与留白审计**：通过 Batch A–E 五批次收敛，修复全部可修复 `px > 0`、深色分页/开关/标签对比度及双边框问题
+- [x] **默认 AI 智能排序课程中心 & 测验明细完善**：将 AI 排序收敛为默认下拉选项，补齐测验分值兜底与题型枚举映射
+- [ ] **真实环境与外部模型质量评测**：补充真实 LLM Provider 下的 Grounded RAG 召回率、引用准确率与拒答边界基准集
+- [ ] **辅助技术与真机回归**：完善 NVDA / VoiceOver 实测记录与移动端手势体验细节
+- [ ] **仓库工程卫生与部署手册**：持续完善 Flyway 迁移治理、演示数据种子脚本与开源文档指引
 
 ---
 
 <div align="center">
-  <sub>Maintained by <a href="https://github.com/Mercury-hhn">Mercury</a> · Product Showcase</sub>
+  <sub>Maintained by <a href="https://github.com/Mercury-hhn">Mercury</a> · KnowHelm（知航学苑）Product & Architecture Showcase</sub>
 </div>
