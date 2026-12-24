@@ -385,19 +385,21 @@ test("Assistant assets and memory permission failures retry without writes", asy
 }) => {
   const state = await setup(page, { assetsStatus: 403, memoriesStatus: 503 });
   await page.goto("/assistant?session=801");
+  await page.getByRole("tab", { name: /Saved|已保存/ }).click();
   await expect(
     page.locator(".assistant-saved-assets [role=alert]"),
   ).toBeVisible();
-  await expect(
-    page.locator(".assistant-memory-panel [role=alert]"),
-  ).toBeVisible();
   state.assetsStatus = 200;
-  state.memoriesStatus = 200;
   await page.locator(".assistant-saved-assets__icon-btn").click();
-  await page.locator(".assistant-memory-panel__icon-btn").click();
   await expect(
     page.locator(".assistant-saved-assets [role=alert]"),
   ).toHaveCount(0);
+  await page.getByRole("tab", { name: /Memory|记忆/ }).click();
+  await expect(
+    page.locator(".assistant-memory-panel [role=alert]"),
+  ).toBeVisible();
+  state.memoriesStatus = 200;
+  await page.locator(".assistant-memory-panel__icon-btn").click();
   await expect(page.locator(".assistant-memory-list")).toBeVisible();
   expect(state.calls.every((c) => c.method === "GET")).toBe(true);
 });
@@ -406,6 +408,7 @@ test("Assistant suggestion requires confirmation, disable and cancelled delete p
 }) => {
   const state = await setup(page);
   await ready(page);
+  await page.getByRole("tab", { name: /Memory|记忆/ }).click();
   const panel = page.locator(".assistant-memory-panel");
   expect(state.calls.some((c) => c.path.endsWith("/confirm"))).toBe(false);
   await panel.getByRole("button", { name: "Confirm", exact: true }).click();

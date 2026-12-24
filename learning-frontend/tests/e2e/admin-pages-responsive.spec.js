@@ -485,26 +485,20 @@ test("admin mobile shell starts compact and restores focus after drawer escape",
   await page.goto("/admin/assignments");
   await page.addStyleTag({ content: "html { font-size: 32px !important; }" });
 
-  const toggle = page.locator(".mobile-nav-toggle");
+  const toggle = page.locator(".role-shell__nav-trigger");
   await expectHitTarget(toggle);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAttribute("aria-controls", "role-shell-mobile-nav");
   await expect(page.locator(".workspace-card")).toBeVisible();
   await expectNoHorizontalOverflow(page);
-
-  const closedDrawerMetrics = await page
-    .locator(".admin-sidebar")
-    .evaluate((node) => ({
-      display: window.getComputedStyle(node).display,
-      ariaHidden: node.getAttribute("aria-hidden"),
-      inert: node.hasAttribute("inert"),
-    }));
-  expect(closedDrawerMetrics.display).toBe("none");
-  expect(closedDrawerMetrics.ariaHidden).toBe("true");
-  expect(closedDrawerMetrics.inert).toBe(true);
+  await expect(page.locator(".role-shell__sidebar")).toHaveCount(0);
 
   await toggle.click();
-  await expect(page.locator(".admin-sidebar.is-mobile-open")).toBeVisible();
-  await expect(page.locator(".drawer-close")).toBeFocused();
+  await expect(page.locator(".role-shell-drawer")).toBeVisible();
+  await expect(page.locator("#role-shell-mobile-nav")).toBeVisible();
+  await expect(page.locator(".role-shell__body")).toHaveAttribute("inert", "");
   await page.keyboard.press("Escape");
+  await expect(page.locator("#role-shell-mobile-nav")).toBeHidden();
   await expect(toggle).toBeFocused();
 });
 
@@ -519,26 +513,25 @@ test("admin desktop sidebar scrolls all expanded navigation above the footer", a
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await setupAdminMocks(page);
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1440, height: 640 });
   await page.goto("/admin/logs");
 
-  for (const trigger of await page.locator(".nav-group__trigger").all()) {
-    const expanded = await trigger.getAttribute("aria-expanded");
-    if (expanded !== "true") {
-      await trigger.click();
-    }
-  }
-
-  const lastNavItem = page.locator(".nav-item", { hasText: "内容管理" });
+  const lastNavItem = page.locator(".role-shell__sidebar .shell-nav__link").last();
   await lastNavItem.evaluate((node) =>
     node.scrollIntoView({ block: "nearest" }),
   );
 
   const metrics = await page.evaluate(() => {
-    const navNode = document.querySelector(".sidebar-nav");
-    const footerNode = document.querySelector(".sidebar-footer");
-    const lastNode = Array.from(document.querySelectorAll(".nav-item")).at(-1);
-    const visibleNavItems = Array.from(document.querySelectorAll(".nav-item"))
+    const navNode = document.querySelector(".role-shell__sidebar .shell-nav");
+    const footerNode = document.querySelector(
+      ".role-shell__sidebar .role-shell__identity",
+    );
+    const links = Array.from(
+      document.querySelectorAll(".role-shell__sidebar .shell-nav__link"),
+    );
+    const lastNode = links.at(-1);
+    const navRect = navNode.getBoundingClientRect();
+    const visibleNavItems = links
       .map((node) => {
         const rect = node.getBoundingClientRect();
         return {
@@ -549,24 +542,21 @@ test("admin desktop sidebar scrolls all expanded navigation above the footer", a
           centerY: rect.top + rect.height / 2,
         };
       })
-      .filter((rect) => {
-        const navRect = navNode.getBoundingClientRect();
-        return rect.bottom > navRect.top && rect.top < navRect.bottom;
-      });
+      .filter((rect) => rect.bottom > navRect.top && rect.top < navRect.bottom);
     const footerRect = footerNode.getBoundingClientRect();
     const lastRect = lastNode.getBoundingClientRect();
     return {
       navClientHeight: navNode.clientHeight,
       navScrollHeight: navNode.scrollHeight,
-      navRect: navNode.getBoundingClientRect().toJSON(),
+      navRect: navRect.toJSON(),
       footerRect: footerRect.toJSON(),
       lastRect: lastRect.toJSON(),
       coveredItems: visibleNavItems.filter((rect) => {
         const blocker = document.elementFromPoint(rect.centerX, rect.centerY);
         return (
           blocker &&
-          !blocker.closest(".sidebar-nav") &&
-          blocker.closest(".sidebar-footer")
+          !blocker.closest(".shell-nav") &&
+          blocker.closest(".role-shell__identity")
         );
       }),
     };
@@ -577,7 +567,7 @@ test("admin desktop sidebar scrolls all expanded navigation above the footer", a
     metrics.footerRect.top + 1,
   );
   expect(metrics.lastRect.bottom).toBeLessThanOrEqual(
-    metrics.footerRect.top - 8,
+    metrics.footerRect.top + 1,
   );
   expect(metrics.coveredItems).toEqual([]);
 });

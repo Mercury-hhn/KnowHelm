@@ -240,17 +240,9 @@ test("教师保存文字反馈，学生在原提交上查看并保留纯文本",
     });
     await feedback.getByRole("button", { name: "关闭", exact: true }).click();
     await expect(feedback).toBeHidden();
-    await learner
-      .getByRole("button", { name: "打开提交流程", exact: true })
-      .click();
-    await expect(learner.getByRole("dialog").locator("textarea")).toHaveValue(
-      answer,
-    );
-    await learner
-      .getByRole("dialog")
-      .getByRole("button", { name: "取消", exact: true })
-      .click();
-    await expect(learner.getByRole("dialog")).toBeHidden();
+    await expect(
+      learner.getByRole("button", { name: /打开提交流程|重新提交/ }),
+    ).toHaveCount(0);
   }
   graded = false;
   await learner.goto("/assignments?assignmentId=1");
@@ -267,4 +259,15 @@ test("教师保存文字反馈，学生在原提交上查看并保留纯文本",
     "待批改，尚无最终评分与反馈",
   );
   await expect(pending.locator(".assignment-feedback__date")).toHaveCount(0);
+  await pending.getByRole("button", { name: "关闭", exact: true }).click();
+  await expect(pending).toBeHidden();
+  await learner.getByRole("button", { name: "重新提交", exact: true }).click();
+  await expect(learner.getByRole("dialog").locator("textarea")).toHaveValue(
+    answer,
+  );
+  await learner
+    .getByRole("dialog")
+    .getByRole("button", { name: "取消", exact: true })
+    .click();
+  await expect(learner.getByRole("dialog")).toBeHidden();
 });

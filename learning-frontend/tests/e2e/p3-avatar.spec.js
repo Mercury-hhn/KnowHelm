@@ -171,7 +171,7 @@ for (const width of [390, 768, 1440])
         const foreground = luminance(rgb(window.getComputedStyle(el).color));
         const background = luminance(
           rgb(
-            window.getComputedStyle(el.closest(".ant-modal-content"))
+            window.getComputedStyle(el.closest(".el-dialog"))
               .backgroundColor,
           ),
         );
@@ -185,7 +185,7 @@ for (const width of [390, 768, 1440])
         .locator("label")
         .evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
       const oldTitleSize = await dialog
-        .locator(".ant-modal-title")
+        .locator(".el-dialog__title")
         .evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
       await page.evaluate(
         () => (document.documentElement.style.fontSize = "32px"),
@@ -195,7 +195,7 @@ for (const width of [390, 768, 1440])
         .evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
       expect(newSize).toBeGreaterThanOrEqual(oldSize * 1.95);
       const titleSize = await dialog
-        .locator(".ant-modal-title")
+        .locator(".el-dialog__title")
         .evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
       expect(titleSize).toBeGreaterThanOrEqual(oldTitleSize * 1.95);
       await noOverflow(page);

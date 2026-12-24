@@ -50,7 +50,7 @@ const expectNoOverflow = async (page) => {
 };
 
 const expectReadableLabels = async (page) => {
-  await expect(page.locator(".el-form-item__label")).toHaveCount(3);
+  await expect(page.locator(".el-form-item__label")).toHaveCount(4);
   await expect
     .poll(() =>
       page.locator(".el-form-item__label").evaluateAll((nodes) => {

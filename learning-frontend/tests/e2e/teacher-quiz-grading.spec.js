@@ -50,12 +50,10 @@ test("迟到批阅5xx不在新测验弹错或刷新成绩", async ({ page }) => 
   });
   await page.goto("/teach/quiz/10");
   await page.getByRole("button", { name: "批阅", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "批阅", exact: true });
-  await dialog.getByRole("textbox").fill("9");
-  await dialog.locator(".el-message-box__btns .el-button--primary").click();
-  await expect(dialog.locator(".el-message-box__input textarea")).toBeVisible();
-  await expect(dialog).toHaveCount(1);
-  await dialog.locator(".el-message-box__btns .el-button--primary").click();
+  const dialog = page.locator(".quiz-grade-dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.locator("#grade-short-1").fill("6");
+  await dialog.locator(".grade-dialog-footer .primary-btn").click();
   await expect.poll(() => writes).toBe(1);
   await page.evaluate(() => {
     window.history.pushState({}, "", "/teach/quiz/11");
@@ -64,8 +62,9 @@ test("迟到批阅5xx不在新测验弹错或刷新成绩", async ({ page }) => 
   await expect(
     page.getByRole("heading", { name: "测验 11", exact: true }),
   ).toBeVisible();
+  await expect(dialog).toBeHidden();
   await expect(
-    page.getByRole("button", { name: "批阅", exact: true }),
+    page.locator("tbody").getByRole("button", { name: "批阅", exact: true }),
   ).toBeEnabled();
   const readsBefore = resultsReads;
   const response = page.waitForResponse(
@@ -163,61 +162,36 @@ for (const width of [390, 1440]) {
         page.getByRole("heading", { name: "批阅交互验证测验" }),
       ).toBeVisible();
       await page.getByRole("button", { name: "批阅", exact: true }).click();
-      const dialog = page.getByRole("dialog", { name: "批阅", exact: true });
+      const dialog = page.locator(".quiz-grade-dialog");
+      await expect(dialog).toBeVisible();
       await expect(
         dialog.getByText("学生答案：" + answers[2], { exact: true }),
       ).toBeVisible();
-      const box = (await dialog.locator(".el-message-box").count())
-        ? dialog.locator(".el-message-box")
-        : dialog;
-      const bounds = await box.boundingBox();
+      const bounds = await dialog.boundingBox();
       expect(bounds.x).toBeGreaterThanOrEqual(0);
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
       await page.screenshot({
         path: testInfo.outputPath("grading-review.png"),
         fullPage: true,
       });
-      const confirm = () =>
-        dialog.locator(".el-message-box__btns .el-button--primary");
-      await dialog.getByRole("textbox").fill("11");
-      await confirm().click();
-      await expect(
-        dialog.getByText("请输入0至10之间的整数分数", { exact: true }),
-      ).toBeVisible();
-      await dialog.getByRole("textbox").fill("9");
-      await confirm().click();
-      await expect(
-        dialog.locator(".el-message-box__input textarea"),
-      ).toBeVisible();
-      await expect(dialog).toHaveCount(1);
+      const confirm = () => dialog.locator(".grade-dialog-footer .primary-btn");
+      await dialog.locator("#grade-short-2").fill("7");
+      await expect(dialog.locator(".grade-error-tip")).toBeVisible();
+      await expect(confirm()).toBeDisabled();
       await dialog.getByRole("button", { name: /取消|Cancel/ }).click();
-      await expect(dialog).toHaveCount(0);
+      await expect(dialog).toBeHidden();
       expect(gradeRequests).toHaveLength(0);
 
       await page.getByRole("button", { name: "批阅", exact: true }).click();
-      await dialog.getByRole("textbox").fill("9");
-      await confirm().click();
-      await expect(
-        dialog.locator(".el-message-box__input textarea"),
-      ).toBeVisible();
-      await expect(dialog).toHaveCount(1);
+      await expect(dialog).toBeVisible();
+      await dialog.locator("#grade-short-2").fill("5");
+      await expect(dialog.locator(".grade-summary-total")).toContainText("9 / 10");
       await dialog
-        .locator(".el-message-box__input textarea")
-        .fill(JSON.stringify({ 2: 4 }));
-      await confirm().click();
-      await expect(
-        dialog.getByText("最终总分必须等于已有客观题得分与逐题简答得分之和", {
-          exact: true,
-        }),
-      ).toBeVisible();
-      await dialog
-        .locator(".el-message-box__input textarea")
-        .fill(JSON.stringify({ 2: 5 }));
-      await dialog
-        .getByLabel("批阅反馈（可选，最多1000字符）")
+        .locator("#grade-feedback-input")
         .fill("推导方向正确，请补充边界条件。");
+      await expect(confirm()).toBeEnabled();
       await confirm().click();
-      await expect(dialog).toHaveCount(0);
+      await expect(dialog).toBeHidden();
       await expect(
         page.getByRole("cell", { name: "已评分", exact: true }),
       ).toBeVisible();

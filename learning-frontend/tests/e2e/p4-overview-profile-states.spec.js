@@ -293,7 +293,7 @@ for (const width of [390, 768, 1440])
                 "教师画像",
               );
               await expect(
-                page.locator(".ant-breadcrumb li").last(),
+                page.locator(".el-breadcrumb__item").last(),
               ).toContainText("教师画像");
             }
             if (target.name === "overview") {

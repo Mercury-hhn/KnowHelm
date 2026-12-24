@@ -202,10 +202,10 @@ const assertMobileShellControlsReachable = async (page) => {
   await expect(trigger).toBeVisible();
   await expect(page.locator(".mobile-bottom-nav")).toHaveCount(0);
   await trigger.click();
-  await expect(page.locator(".ant-drawer-content")).toBeVisible();
+  await expect(page.locator(".role-shell-drawer")).toBeVisible();
   await expect(page.locator(".role-shell__body")).toHaveAttribute("inert", "");
   await page.keyboard.press("Escape");
-  await expect(page.locator(".ant-drawer-content")).toBeHidden();
+  await expect(page.locator(".role-shell-drawer")).toBeHidden();
   await expect(trigger).toBeFocused();
   expect(
     await page.evaluate(
@@ -224,7 +224,7 @@ const assertCenterHitIsNotBlockedByShell = async (locator) => {
           rect.left + rect.width / 2,
           rect.top + rect.height / 2,
         );
-        const nav = hit?.closest?.(".ant-drawer-content, .role-shell__header");
+        const nav = hit?.closest?.(".role-shell-drawer, .role-shell__header");
         return {
           hitSelf: hit === element || element.contains(hit),
           blockedByShell: Boolean(nav),

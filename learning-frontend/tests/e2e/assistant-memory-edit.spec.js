@@ -83,6 +83,7 @@ for (const width of [390, 768, 1440]) {
     await expect(page.locator(".assistant-empty")).toBeVisible();
     await expect(page.locator(".assistant-workflow")).toHaveCount(0);
     await expect(page.locator(".assistant-insights")).toHaveCount(0);
+    await page.getByRole("tab", { name: /记忆/ }).click();
     const panel = page.locator(".assistant-memory-panel");
     await expect(
       panel.getByText(initialContent, { exact: true }),
@@ -220,6 +221,7 @@ for (const width of [390, 768, 1440]) {
     });
     await page.goto("/assistant?session=801");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.locator(".assistant-meta-drawer__summary").click();
     await expect(page.locator(".assistant-workflow")).toBeVisible();
     await expect(page.locator(".workflow-step")).toHaveCount(5);
     await expect(page.locator(".assistant-insights")).toBeVisible();

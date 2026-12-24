@@ -38,8 +38,8 @@ test("actual login keyboard validation, credential errors and mobile form layout
     });
   }
   await page.setViewportSize({ width: 390, height: 900 });
-  await expect(page.locator(".intro-panel")).toBeHidden();
-  await expect(page.locator(".mobile-brand")).toBeVisible();
+  await expect(page.locator(".auth-aside__notes")).toBeHidden();
+  await expect(page.locator(".auth-brand")).toBeVisible();
   await expect(page.locator('label[for="login-account"]')).toBeVisible();
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   expect(

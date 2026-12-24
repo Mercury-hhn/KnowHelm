@@ -245,7 +245,7 @@ test.describe("shell visual preferences and keyboard state", () => {
     await expect(prompt).toBeVisible();
     const trigger = page.locator(".role-shell__nav-trigger");
     await trigger.click();
-    await expect(page.locator(".ant-drawer-content")).toBeVisible();
+    await expect(page.locator(".role-shell-drawer")).toBeVisible();
     await expect(prompt).toHaveAttribute("inert", "");
     await expect(prompt).toHaveAttribute("aria-hidden", "true");
     // A native focus attempt cannot reach an inert background control.
@@ -270,7 +270,7 @@ test.describe("shell visual preferences and keyboard state", () => {
       await page.evaluate(() => localStorage.getItem("pwa-prompt-dismissed")),
     ).toBeNull();
     await page.keyboard.press("Escape");
-    await expect(page.locator(".ant-drawer-content")).toBeHidden();
+    await expect(page.locator(".role-shell-drawer")).toBeHidden();
     await expect(trigger).toBeFocused();
     await expect(prompt).not.toHaveAttribute("inert");
     await expect(prompt).not.toHaveAttribute("aria-hidden");
@@ -374,7 +374,7 @@ test.describe("shell visual preferences and keyboard state", () => {
       },
       main: ".app-main",
       navTrigger: ".role-shell__nav-trigger",
-      nav: ".ant-drawer-content",
+      nav: ".role-shell-drawer",
       primaryButton: ".filter-chip",
     },
     {
@@ -388,7 +388,7 @@ test.describe("shell visual preferences and keyboard state", () => {
       },
       main: ".role-shell__content",
       navTrigger: ".role-shell__nav-trigger",
-      nav: ".ant-drawer-content",
+      nav: ".role-shell-drawer",
       primaryButton: ".hero-summary__link",
     },
     {
@@ -402,7 +402,7 @@ test.describe("shell visual preferences and keyboard state", () => {
       },
       main: ".role-shell__content",
       navTrigger: ".role-shell__nav-trigger",
-      nav: ".ant-drawer-content",
+      nav: ".role-shell-drawer",
       primaryButton: ".shell-link",
     },
   ];
@@ -426,7 +426,7 @@ test.describe("shell visual preferences and keyboard state", () => {
       }
       await assertVisibleBox(page.locator(preferenceCase.nav));
       await page.keyboard.press("Escape");
-      await expect(page.locator(".ant-drawer-content")).toBeHidden();
+      await expect(page.locator(".role-shell-drawer")).toBeHidden();
       await assertVisibleBox(
         page.locator(preferenceCase.primaryButton).first(),
       );

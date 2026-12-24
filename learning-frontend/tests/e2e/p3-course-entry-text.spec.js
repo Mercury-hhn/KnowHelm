@@ -162,12 +162,12 @@ const pages = {
     selectors: [
       ".greeting-section h1",
       ".greeting-section p",
-      ".quick-actions .ant-btn",
+      ".quick-actions .el-button",
       ".dashboard-stats dt",
       ".stat-value",
       ".stat-context",
       ".todo-title",
-      ".todo-header .ant-btn",
+      ".todo-header .el-button",
       ".todo-name",
       ".todo-type",
       ".todo-action",
@@ -193,17 +193,17 @@ const pages = {
       "header h1",
       "header p:last-child",
       ".course-toolbar label",
-      ".course-toolbar .ant-input",
-      ".course-toolbar .ant-select-selection-item",
-      ".course-toolbar .ant-btn",
-      ".course-filter .ant-btn",
+      ".course-toolbar .el-input",
+      ".course-toolbar .el-select__selected-item",
+      ".course-toolbar .el-button",
+      ".course-filter .el-button",
       ".course-result",
       ".course-card__tag",
       ".course-card__body h2",
       ".course-card__body p",
       ".course-card__meta",
       ".course-card__progress",
-      ".ant-pagination-item a",
+      ".el-pager li",
     ],
   },
   detail: {
@@ -218,7 +218,7 @@ const pages = {
       ".course-title",
       ".course-desc",
       ".course-stats .stat-item",
-      ".enroll-actions .ant-tag",
+      ".enroll-actions .el-tag",
       ".join-course-btn",
       ".teacher-card__eyebrow",
       ".teacher-label",
@@ -418,13 +418,13 @@ for (const width of [390, 768, 1440])
       const input = page.locator(".course-toolbar input[role=combobox]");
       await input.focus();
       await page.keyboard.press("ArrowDown");
-      const popup = page.locator(".ant-select-dropdown:visible");
+      const popup = page.locator(".el-select-dropdown:visible");
       await expect(popup).toBeVisible();
       await checkText(
         page,
         info,
         popup,
-        [".ant-select-item-option-content"],
+        [".el-select-dropdown__item"],
         "sort-popup",
       );
       const box = await popup.boundingBox();
@@ -444,21 +444,21 @@ for (const width of [390, 768, 1440])
       const open = page.locator(".community-rail__action");
       await focusHit(open);
       await page.keyboard.press("Enter");
-      const drawer = page.locator(".ant-drawer-content:visible");
+      const drawer = page.locator(".el-drawer:visible");
       await expect(drawer).toBeVisible();
       await checkText(
         page,
         info,
         drawer,
         [
-          ".ant-drawer-title",
+          ".el-drawer__title",
           ".panel-kicker",
           ".section-title",
           ".community-subtitle",
-          ".ant-tag",
+          ".el-tag",
           ".comment-composer__label",
           "textarea",
-          ".ant-input-textarea-show-count::after",
+          ".el-input__count",
           ".comment-composer__count",
           ".community-tip",
           ".comment-submit-btn",

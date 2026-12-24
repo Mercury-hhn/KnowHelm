@@ -289,6 +289,8 @@ async function ready(page, theme, long = false) {
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/assistant?session=801");
+  await page.locator(".assistant-meta-drawer__summary").click();
+  await page.getByRole("tab", { name: /Memory|记忆/ }).click();
   await expect(page.locator(".assistant-memory-list")).toBeVisible();
   await expect(page.locator(".message-text").first()).toBeVisible();
   await page.evaluate((value) => {

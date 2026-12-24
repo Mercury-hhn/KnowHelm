@@ -78,18 +78,13 @@ for (const routeConfig of teacherRoutes) {
       const trigger = page.getByRole("button", { name: "打开导航菜单" });
       await expect(trigger).toBeVisible();
       await trigger.click();
-      const drawer = page.locator(".ant-drawer-content");
+      const drawer = page.locator(".role-shell-drawer");
       await expect(drawer).toBeVisible();
       const nav = drawer.getByRole("navigation", { name: "打开导航菜单" });
       await expect(nav).toBeVisible();
-      // Every group is discoverable through a named keyboard-operable toggle.
-      const groups = nav.locator(".ant-menu-submenu-title");
-      for (let i = 0; i < (await groups.count()); i++) {
-        const group = groups.nth(i);
-        await group.scrollIntoViewIfNeeded();
-        if ((await group.getAttribute("aria-expanded")) !== "true")
-          await group.click();
-      }
+      // Every section is discoverable directly inside the unified drawer nav.
+      const groups = nav.locator(".shell-nav__group");
+      await expect(groups.first()).toBeVisible();
       const destinations = [
         "/teach/overview",
         "/teach/courses",

@@ -26,7 +26,7 @@ const resourceText = [
   ".panel-subtitle",
   ".panel-status",
   ".text-preview",
-  ".preview-actions .ant-btn",
+  ".preview-actions .el-button",
   ".manual-progress__head span",
   ".manual-progress__head strong",
   ".panel-tip",
@@ -401,12 +401,12 @@ for (const width of [390, 768, 1440])
       await focus(root.locator(".delete-btn"));
       await page.evaluate(() => (document.documentElement.style.fontSize = ""));
       await page.keyboard.press("Enter");
-      const dialog = page.locator(".ant-modal-confirm");
+      const dialog = page.locator(".el-message-box");
       await expect(dialog).toBeVisible();
       await measure(
         page,
         dialog,
-        [".ant-modal-confirm-title", ".ant-btn"],
+        [".el-message-box__title", ".el-button"],
         info,
         "confirmation",
       );
@@ -414,7 +414,7 @@ for (const width of [390, 768, 1440])
         path: info.outputPath("confirmation-text200-viewport.png"),
         animations: "disabled",
       });
-      await focus(dialog.locator(".ant-btn").first());
+      await focus(dialog.locator(".el-button").first());
       await page.keyboard.press("Enter");
       await expect(dialog).toHaveCount(0);
       await expect(root.locator(".comment-card")).toHaveCount(1);

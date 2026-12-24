@@ -282,7 +282,7 @@ test("growth ordinary text contrast meets 4.5 in both themes", async ({
       await expect(
         page.locator(".student-metric-rail__label").first(),
       ).toBeVisible();
-      await expect(page.locator(".ant-spin-spinning")).toHaveCount(0);
+      await expect(page.locator(".el-loading-mask")).toHaveCount(0);
       if (path === "analytics")
         await expect(page.locator(".mastery-item")).toBeVisible();
       if (path === "achievements")

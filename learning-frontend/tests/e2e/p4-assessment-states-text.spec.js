@@ -395,8 +395,8 @@ async function doubleText(page, info, label, selectors) {
       .toBeGreaterThanOrEqual(before[index].size * 1.99);
     if (
       before[index].selector.includes(".cell") ||
-      before[index].selector.includes(".el-message-box__message p") ||
-      before[index].selector.includes(".el-message-box__title")
+      before[index].selector.includes(".grade-question-content") ||
+      before[index].selector.includes(".el-dialog__title")
     )
       expect
         .soft(after[index].lineHeight, `${before[index].selector} line height`)
@@ -422,10 +422,10 @@ async function dialogText(page, info, target, theme) {
   const selectors =
     target === "result"
       ? [
-          ".el-message-box__title",
-          ".el-message-box__message p",
-          ".el-message-box input",
-          ".el-message-box__btns .el-button",
+          ".el-dialog__title",
+          ".grade-question-content",
+          ".grade-score-input",
+          ".grade-dialog-footer button",
         ]
       : [
           ".el-dialog__title",
@@ -437,15 +437,11 @@ async function dialogText(page, info, target, theme) {
   await doubleText(page, info, "dialog", selectors);
   await capture(page, info, target, theme, "dialog-text200");
   if (target === "result") {
-    await page.locator(".el-message-box input").fill("8");
-    await page.locator(".el-message-box__btns .el-button--primary").click();
     await expect(page.locator(".quiz-review-feedback")).toBeVisible();
-    await expect(page.locator(".el-message-box:visible")).toHaveCount(1);
     await doubleText(page, info, "feedback", [
-      ".quiz-review-prompt:has(.quiz-review-feedback) .el-message-box__message p",
+      ".quiz-grade-dialog .grade-feedback-box label",
       ".quiz-review-feedback",
-      ".quiz-review-prompt:has(.quiz-review-feedback) .el-message-box__input textarea",
-      ".quiz-review-prompt:has(.quiz-review-feedback) .el-message-box__btns .el-button",
+      ".quiz-grade-dialog .grade-dialog-footer button",
     ]);
     await capture(page, info, target, theme, "feedback-text200");
   }

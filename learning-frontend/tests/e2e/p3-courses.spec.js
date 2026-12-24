@@ -112,7 +112,7 @@ test("URL paging and return context, no implicit AI, unknown enrollment", async 
   await expect(page).toHaveURL(/returnTo=/);
   await page.locator(".back-link").click();
   await expect(page).toHaveURL(/page=2/);
-  await expect(page.locator(".ant-pagination-item-2")).toHaveClass(/active/);
+  await expect(page.locator(".el-pager .number").nth(1)).toHaveClass(/is-active/);
   await page.goBack();
   await page.goForward();
   await expect(page.locator(".course-card")).toHaveCount(12);
@@ -164,7 +164,7 @@ for (const width of [390, 768, 1440])
           (value) => (document.documentElement.dataset.theme = value),
           theme,
         );
-        await expect(page.locator(".ant-spin-spinning")).toHaveCount(0);
+        await expect(page.locator(".el-loading-mask")).toHaveCount(0);
         expect(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth + 1,
@@ -283,7 +283,7 @@ test("rendered course text and keyboard focus meet contrast targets", async ({
           .locator(path === "/courses" ? ".course-card" : ".resource-item")
           .first(),
       ).toBeVisible();
-      await expect(page.locator(".ant-spin-spinning")).toHaveCount(0);
+      await expect(page.locator(".el-loading-mask")).toHaveCount(0);
       await page.evaluate(
         (theme) => (document.documentElement.dataset.theme = theme),
         theme,
@@ -330,7 +330,7 @@ test("rendered course text and keyboard focus meet contrast targets", async ({
                 ".course-card h2",
                 ".course-card p",
                 ".course-result",
-                ".courses-page .ant-btn-primary",
+                ".courses-page .el-button--primary",
               ]
             : [
                 ".course-title",
@@ -338,7 +338,7 @@ test("rendered course text and keyboard focus meet contrast targets", async ({
                 ".back-link",
                 ".teacher-label",
                 ".category-tag",
-                ".course-detail-page .ant-btn-primary",
+                ".course-detail-page .el-button--primary",
               ];
         const values = selectors.map((selector) => {
           const el = document.querySelector(selector);
@@ -431,7 +431,7 @@ for (const code of [403, 404, 500])
     await expect(
       page.getByRole("heading", { name: courses[0].title, exact: true }),
     ).toHaveCount(0);
-    await expect(page.locator(".ant-message-success")).toHaveCount(0);
+    await expect(page.locator(".el-message--success")).toHaveCount(0);
     fail = false;
     await page.getByRole("button", { name: /重\s*试/, exact: true }).click();
     await expect(
@@ -513,7 +513,7 @@ test("fix1 missing progress is unavailable while server-backed progress supports
       "部分课程个人进度不可用，无法确认当前筛选结果。请清除筛选或重试。",
     ),
   ).toBeVisible();
-  await expect(page.locator(".ant-empty")).toHaveCount(0);
+  await expect(page.locator(".el-empty")).toHaveCount(0);
 });
 
 test("fix1 authoritative enrollment progress 0/50/100 drives lifecycle filters and true count", async ({
@@ -568,7 +568,7 @@ for (const writeOutcome of ["unknown", "failed"])
       await expect(
         page.getByText("报名已确认，详情同步失败。请刷新详情后继续。"),
       ).toHaveCount(0);
-      await expect(page.locator(".ant-message-success")).toHaveCount(0);
+      await expect(page.locator(".el-message--success")).toHaveCount(0);
     });
 test("fix2 enrollment detail 500 and read-only retry preserve closed discussion draft", async ({
   page,
