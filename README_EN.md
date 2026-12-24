@@ -1,51 +1,70 @@
-# KnowHelm
+<p align="center">
+  <img src="learning-frontend/public/favicon.svg" width="68" height="68" alt="KnowHelm logo" />
+</p>
 
-**An AI-assisted learning platform for students, teachers, and administrators.** Bring courses, assignments, quizzes, and evidence-backed AI assistance together in one workspace.
+<h1 align="center">KnowHelm</h1>
 
-[简体中文](README.md) · English
+<p align="center"><strong>One workspace for learning, teaching and grounded AI</strong><br />Courses, evidence-backed answers, knowledge graphs and teaching workflows.</p>
 
-[![CI](https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml)
-![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.4-6DB33F?style=flat-square)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square)
-![Java](https://img.shields.io/badge/Java-17-18181B?style=flat-square)
+<p align="center">
+  <a href="https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml"><img src="https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL + pgvector" />
+</p>
 
-[Demo](#demo) · [Quick start](#quick-start) · [Core design](#core-design) · [Engineering checks](#engineering-checks)
+<p align="center">
+  <a href="README.md">简体中文</a> ·
+  English ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#core-design">Architecture</a> ·
+  <a href="#engineering-checks">Tests</a>
+</p>
 
-## Demo
+<p align="center">
+  <a href="assets/courses-desktop.png"><img src="assets/courses-desktop.png" alt="KnowHelm course workspace" width="96%" /></a>
+</p>
+<p align="center"><sub>Course discovery and learning progress, with paper-and-ink UI.</sub></p>
 
-[![AI learning assistant: course context, citations and conversation workspace](assets/assistant-desktop.png)](assets/assistant-desktop.png)
+---
 
-Students can ask questions within a course, inspect cited material, and manage conversations, drafts, and memories. Click the image for the full-resolution view.
+## What you can do
 
-- **Student:** course discovery, learning progress, knowledge graphs, assignments and review.
-- **Teacher:** course and class management, grading queue, chapter-based quiz generation, and feedback.
-- **Administrator:** account and role management, document indexing, knowledge visibility, and audit logs.
+<table>
+<tr><td width="50%"><b>Learn with evidence</b><br/>Course-scoped retrieval, citations and user-confirmed memory.</td><td width="50%"><b>Teach and assess</b><br/>Create assignments and quizzes, grade work and review learning activity.</td></tr>
+<tr><td><b>Explore connected ideas</b><br/>Knowledge graph, learning paths and course resources.</td><td><b>Manage AI knowledge</b><br/>Document indexing, access scopes, roles and audit trails.</td></tr>
+</table>
+
+## Product tour
+
+### AI learning assistant
+
+<p align="center">
+  <a href="assets/assistant-desktop.png"><img src="assets/assistant-desktop.png" alt="AI assistant with sources and conversation workspace" width="100%" /></a>
+</p>
+
+### Teacher question studio
+
+<p align="center">
+  <a href="assets/teacher-question-studio.png"><img src="assets/teacher-question-studio.png" alt="Teacher AI question studio" width="100%" /></a>
+</p>
 
 <details>
-<summary>Student dashboard, courses and knowledge graph</summary>
+<summary>More screens: student, teacher and admin</summary>
 
-![Student dashboard](assets/student-home.png)
-![Courses](assets/courses-desktop.png)
-![Knowledge graph](assets/knowledge-graph.png)
+[![Student dashboard](assets/student-home.png)](assets/student-home.png)
 
-</details>
+[![Knowledge graph](assets/knowledge-graph.png)](assets/knowledge-graph.png)
 
-<details>
-<summary>Teacher dashboard, quiz generation and grading</summary>
+[![Teacher dashboard](assets/teacher-overview.png)](assets/teacher-overview.png)
 
-![Teacher dashboard](assets/teacher-overview.png)
-![Question studio](assets/teacher-question-studio.png)
-![Quiz detail](assets/teacher-quiz-detail.png)
+[![Quiz detail](assets/teacher-quiz-detail.png)](assets/teacher-quiz-detail.png)
 
-</details>
+[![Admin dashboard](assets/admin-dashboard-dark.png)](assets/admin-dashboard-dark.png)
 
-<details>
-<summary>Administration and authentication</summary>
+[![RAG management](assets/admin-rag-dark.png)](assets/admin-rag-dark.png)
 
-![Admin dashboard](assets/admin-dashboard-dark.png)
-![RAG management](assets/admin-rag-dark.png)
-![Login](assets/auth-login.png)
+[![Login](assets/auth-login.png)](assets/auth-login.png)
 
 </details>
 

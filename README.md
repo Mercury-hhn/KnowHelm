@@ -1,51 +1,70 @@
-# KnowHelm · 知航学苑
+<p align="center">
+  <img src="learning-frontend/public/favicon.svg" width="68" height="68" alt="KnowHelm · 知航学苑 logo" />
+</p>
 
-**面向学生、教师与管理员的 AI 辅助教学平台。** 将课程、作业、测验与有资料依据的 AI 问答放进同一个工作台。
+<h1 align="center">KnowHelm · 知航学苑</h1>
 
-简体中文 · [English](README_EN.md)
+<p align="center"><strong>让学习、教学与可信 AI 问答在同一工作台协作</strong><br />课程资源、知识图谱、智能助教与教学治理一体化。</p>
 
-[![CI](https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml)
-![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.4-6DB33F?style=flat-square)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square)
-![Java](https://img.shields.io/badge/Java-17-18181B?style=flat-square)
+<p align="center">
+  <a href="https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml"><img src="https://github.com/Mercury-hhn/KnowHelm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Vue-3-42B883?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL + pgvector" />
+</p>
 
-[界面演示](#界面演示) · [快速开始](#快速开始) · [核心设计](#核心设计) · [工程验证](#工程验证)
+<p align="center">
+  简体中文 ·
+  <a href="README_EN.md">English</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#核心设计">架构</a> ·
+  <a href="#工程验证">工程验证</a>
+</p>
 
-## 界面演示
+<p align="center">
+  <a href="assets/courses-desktop.png"><img src="assets/courses-desktop.png" alt="知航学苑课程中心" width="96%" /></a>
+</p>
+<p align="center"><sub>纸墨风课程中心 · 学习进度与课程资源</sub></p>
 
-[![AI 学习助手：课程上下文、引用资料与会话工作区](assets/assistant-desktop.png)](assets/assistant-desktop.png)
+---
 
-学生可在课程范围内向 AI 助手提问、查看资料引用，并管理会话、草稿与记忆。点击图片可查看原图。
+## 功能亮点
 
-- **学生端**：课程中心、学习进度、知识图谱、作业与错题复习。
-- **教师端**：课程与班级管理、待批改队列、按章节出题与测验反馈。
-- **管理端**：账号和角色治理、文档索引状态、知识库可见性及操作日志。
+<table>
+<tr><td width="50%"><b>有依据的 AI 助教</b><br/>课程内检索、资料引用、用户确认记忆。</td><td width="50%"><b>教学与测验协同</b><br/>教师发布作业、生成试题、批阅和反馈。</td></tr>
+<tr><td><b>连接知识与学习</b><br/>交互知识图谱、学习路径及课程资源。</td><td><b>知识库与平台治理</b><br/>索引状态、可见性控制、角色权限和审计日志。</td></tr>
+</table>
+
+## 产品演示
+
+### AI 学习助手
+
+<p align="center">
+  <a href="assets/assistant-desktop.png"><img src="assets/assistant-desktop.png" alt="AI 助手：引用与会话工作区" width="100%" /></a>
+</p>
+
+### 教师智能出题
+
+<p align="center">
+  <a href="assets/teacher-question-studio.png"><img src="assets/teacher-question-studio.png" alt="教师智能出题工作台" width="100%" /></a>
+</p>
 
 <details>
-<summary>学生端：工作台、课程中心与知识图谱</summary>
+<summary>查看更多学生、教师与管理端界面</summary>
 
-![学生工作台](assets/student-home.png)
-![课程中心](assets/courses-desktop.png)
-![知识图谱](assets/knowledge-graph.png)
+[![学生工作台](assets/student-home.png)](assets/student-home.png)
 
-</details>
+[![课程知识图谱](assets/knowledge-graph.png)](assets/knowledge-graph.png)
 
-<details>
-<summary>教师端：教学工作台、AI 出题与测验批阅</summary>
+[![教师工作台](assets/teacher-overview.png)](assets/teacher-overview.png)
 
-![教师工作台](assets/teacher-overview.png)
-![AI 出题工作台](assets/teacher-question-studio.png)
-![测验详情与批阅](assets/teacher-quiz-detail.png)
+[![测验详情](assets/teacher-quiz-detail.png)](assets/teacher-quiz-detail.png)
 
-</details>
+[![管理端概览](assets/admin-dashboard-dark.png)](assets/admin-dashboard-dark.png)
 
-<details>
-<summary>管理员端与登录页</summary>
+[![RAG 知识库](assets/admin-rag-dark.png)](assets/admin-rag-dark.png)
 
-![管理端概览](assets/admin-dashboard-dark.png)
-![RAG 知识库治理](assets/admin-rag-dark.png)
-![分栏登录页](assets/auth-login.png)
+[![登录入口](assets/auth-login.png)](assets/auth-login.png)
 
 </details>
 
