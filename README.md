@@ -17,8 +17,7 @@
   简体中文 ·
   <a href="README_EN.md">English</a> ·
   <a href="#快速开始">快速开始</a> ·
-  <a href="#核心设计">架构</a> ·
-  <a href="#工程验证">工程验证</a>
+  <a href="#核心设计">架构</a>
 </p>
 
 <p align="center">
@@ -68,7 +67,7 @@
 
 </details>
 
-> 截图由前端源码配合仿真业务数据渲染；真实 AI、Embedding、邮件与语音服务需自行配置。当前仓库提供源码、测试、Docker 编排和技术文档。
+> 截图由前端源码配合仿真业务数据渲染；真实 AI、Embedding、邮件与语音服务需自行配置。当前仓库提供源码、Docker 编排和技术文档。
 
 ## 快速开始
 
@@ -80,8 +79,8 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-- 前端：http://localhost:5173
-- 后端：http://localhost:8080
+- 前端：`http://localhost:5173`
+- 后端：`http://localhost:8080`
 
 默认演示环境开启 AI Mock、关闭 RAG，无需模型 API Key；不适用于生产。勿提交真实 `.env` 或密钥。
 
@@ -122,28 +121,12 @@ flowchart LR
 | 前端 | Vue 3 · Vite · Pinia · Element Plus · ECharts · D3 |
 | 后端 | Java 17 · Spring Boot · Spring Security · Spring AI · MyBatis-Plus |
 | 数据与通信 | PostgreSQL / pgvector · Redis · Flyway · WebSocket · SSE |
-| 交付 | Docker Compose · Vitest · Playwright · GitHub Actions |
-
-## 工程验证
-
-2026-12-24 本地复核（Node 20.20.2 / npm 10.8.2）：**121 个测试文件、988 个前端测试全部通过**；类型检查、62 条路由清单、i18n 扫描及生产构建通过。Flyway 历史校验器新增 4 组回归测试并通过。
-
-远端流水线状态以顶部动态 CI 徽章和 [Actions](https://github.com/Mercury-hhn/KnowHelm/actions) 为准。本地测试不代表真实生产环境或第三方模型质量已验收。
-
-```bash
-cd learning-frontend
-npm ci
-npm run typecheck
-npm run test
-npm run test:i18n
-node scripts/ui-route-inventory.cjs --check
-npm run build
-```
+| 交付 | Docker Compose · GitHub Actions |
 
 ## 进一步阅读
 
 - [产品需求与验收边界](PRODUCT.md) · [设计系统](DESIGN.md)
 - [数据库治理](docs/database-governance.md) · [CI 验证说明](docs/CI_VALIDATION.md)
-- [原版完整 README（架构图、功能矩阵、路线图和详细验证快照）](https://github.com/Mercury-hhn/KnowHelm/blob/51fca01ccd32c656070541aaacdd2f5e3c6ffbd4/README.md)
+- [完整项目文档（架构、功能与路线图）](https://github.com/Mercury-hhn/KnowHelm/blob/51fca01ccd32c656070541aaacdd2f5e3c6ffbd4/README.md)
 
 由 [Mercury](https://github.com/Mercury-hhn) 维护。
