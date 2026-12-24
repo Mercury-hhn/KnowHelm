@@ -145,6 +145,9 @@ jobs:
           TEST_BOOTSTRAP_DEMO_DATA: "false"
         run: mvn -B test -Dtest=AdminSettingsServiceTest,AdminSettingsConcurrencyPostgresIntegrationTest,CalendarPostgresIntegrationTest,StudySessionPostgresIntegrationTest,AssistantMemoryServiceTest,AssistantSessionServiceTest,AssistantMemoryLifecycleSqlTest,AssistantMemoryConfirmationHttpTest,AssistantMemoryPostgresIntegrationTest,AssistantMemoryConcurrencyPostgresIntegrationTest,AssistantSavedAssetPostgresIntegrationTest,AssistantTurnPostgresIntegrationTest,QuizPostgresLifecycleIntegrationTest,RegistrationPostgresConcurrencyIntegrationTest,ProtectedFileControllerPostgresIntegrationTest,RagVisibilityIntegrationTest,RagControllerPostgresIntegrationTest,FileReferenceLockPostgresIntegrationTest,CourseCoverReferencePostgresIntegrationTest,CourseCoverSavePostgresIntegrationTest,QuizDraftPostgresIntegrationTest
 
+      - name: Test migration history verifier
+        run: python3 -m unittest discover -s tools -p test_check_flyway_history.py
+
       - name: Verify applied migration history
         env:
           PGPASSWORD: postgres
